@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <g opacity=".42">
+    <!-- Soft nebula wisps -->
+    <path fill="#46335f" opacity=".5" d="M32 170h46v-18h42v18h30v22h-24v20h-52v-18H38zM340 54h50v18h42v20h34v22h-48V96h-42V82h-36zM52 420h54v-18h42v22h34v26h-48v16h-54v-18H52z"/>
+
+    <!-- Distant ringed planet -->
+    <g transform="rotate(-22 126 126)">
+      <ellipse cx="126" cy="126" rx="66" ry="20" fill="none" stroke="#74588f" stroke-width="9" opacity=".78"/>
+      <ellipse cx="126" cy="126" rx="60" ry="15" fill="none" stroke="#c4a5df" stroke-width="3" opacity=".72"/>
+      <circle cx="126" cy="126" r="31" fill="#38264f"/>
+      <path fill="#795b9b" d="M101 119h13v-9h23v8h16v16h-12v10h-25v-8h-15z"/>
+      <path fill="#b49ad2" opacity=".8" d="M111 105h18v6h-18zM99 120h8v16h-8z"/>
+      <path fill="#7dd0c4" opacity=".75" d="M132 112h14v6h-14zM116 140h20v5h-20z"/>
+    </g>
+
+    <!-- Black hole: dark event horizon surrounded by a violet/cyan accretion disk -->
+    <g transform="rotate(-18 282 278)">
+      <ellipse cx="282" cy="278" rx="144" ry="54" fill="none" stroke="#46335f" stroke-width="34" opacity=".65"/>
+      <ellipse cx="282" cy="278" rx="137" ry="47" fill="none" stroke="#9f78c8" stroke-width="12" opacity=".78"/>
+      <ellipse cx="282" cy="278" rx="119" ry="36" fill="none" stroke="#7dd0c4" stroke-width="5" opacity=".72"/>
+      <ellipse cx="282" cy="278" rx="102" ry="28" fill="none" stroke="#e0c3f5" stroke-width="4" opacity=".55"/>
+      <circle cx="282" cy="278" r="73" fill="#21172e"/>
+      <circle cx="282" cy="278" r="60" fill="#100c18"/>
+      <path fill="#171020" d="M228 253h20v-12h18v-9h27v8h23v12h15v30h-14v20h-26v12h-33v-12h-18v-16h-12z" opacity=".8"/>
+      <path fill="#c5a3e4" d="M152 265h24v5h-24zM374 284h26v5h-26z" opacity=".8"/>
+      <path fill="#7dd0c4" d="M185 235h19v5h-19zM351 314h18v5h-18z" opacity=".75"/>
+    </g>
+
+    <!-- Violet moon with a small orbit -->
+    <g transform="rotate(26 414 401)">
+      <ellipse cx="414" cy="401" rx="66" ry="17" fill="none" stroke="#74588f" stroke-width="7" opacity=".72"/>
+      <circle cx="414" cy="401" r="35" fill="#38264f"/>
+      <path fill="#8264a3" d="M391 388h17v-8h20v9h17v17h-12v16h-27v-9h-15z"/>
+      <path fill="#c5a3e4" opacity=".7" d="M400 378h14v6h-14zM389 393h7v13h-7z"/>
+      <path fill="#7dd0c4" opacity=".68" d="M423 414h17v5h-17z"/>
+    </g>
+
+    <!-- Small four-point stars, alternating bright and shaded -->
+    <g>
+      <path fill="#d7b8f2" d="M226 66l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/>
+      <path fill="#74588f" d="M454 176l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+      <path fill="#e2c98e" d="M84 300l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+      <path fill="#a285c5" d="M330 438l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+      <path fill="#d7b8f2" d="M344 122l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+      <path fill="#74588f" d="M174 368l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    </g>
+    <g fill="#c5a3e4" opacity=".72">
+      <path d="M54 72h5v5h-5zM190 154h4v4h-4zM468 314h5v5h-5zM210 470h4v4h-4zM300 48h4v4h-4zM56 250h4v4h-4zM482 80h4v4h-4z"/>
+    </g>
+  </g>
+</svg>

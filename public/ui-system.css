@@ -1,0 +1,1309 @@
+/* Shared visual system: consistent surfaces, spacing, controls and type. */
+:root {
+  --ui-bg: #15101f;
+  --ui-surface: #21192e;
+  --ui-surface-raised: #2a2039;
+  --ui-surface-inset: #171121;
+  --ui-border: #49385d;
+  --ui-border-soft: #5b486f;
+  --ui-border-strong: #110c19;
+  --ui-text: #e6dcef;
+  --ui-text-muted: #b6a9c5;
+  --ui-text-dim: #9586a8;
+  --ui-accent: #b49ad2;
+  --ui-accent-soft: #8268a6;
+  --ui-success: #b9dec6;
+  --ui-warning: #ead4a4;
+  --ui-danger: #e3b4c8;
+  --ui-radius: 7px;
+  --ui-shadow: 0 8px 22px rgba(5, 3, 10, .28);
+  --ui-rpg-texture: url('/assets/textures/arcane-rpg-tile.svg?v=cosmic-stars-8');
+  --ui-rpg-art: url('/assets/textures/arcane-rpg-motifs.svg?v=blackhole-planets-1');
+}
+
+html { scroll-behavior: smooth; }
+body {
+  position: relative;
+  color: var(--ui-text);
+  background-color: var(--ui-bg);
+  background-image:
+    radial-gradient(ellipse at 80% 0, rgba(128, 94, 167, .16), transparent 36%),
+    radial-gradient(ellipse at 12% 28%, rgba(76, 58, 105, .12), transparent 42%),
+    linear-gradient(160deg, #181222, #120e1b 68%, #191225);
+  letter-spacing: .08px;
+}
+.mc-container, .mc-login-shell { position: relative; z-index: 1; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .62;
+  background-image: var(--ui-rpg-art), var(--ui-rpg-art);
+  background-repeat: no-repeat, no-repeat;
+  background-size: min(28vw, 360px) min(28vw, 360px), min(24vw, 310px) min(24vw, 310px);
+  background-position: left 1.5vw bottom 3vh, right 1.5vw top 12vh;
+  filter: drop-shadow(0 0 22px rgba(137, 95, 184, .17));
+}
+.mc-login-body { background-color: var(--ui-bg); background-image: radial-gradient(ellipse at 80% 0, rgba(128, 94, 167, .16), transparent 36%), linear-gradient(160deg, #181222, #120e1b 68%, #191225); }
+.mc-container { gap: 12px; }
+
+/* One shared panel frame for all app sections and dialogs. */
+.mc-panel,
+.mc-storage-transfer-panel {
+  color: var(--ui-text);
+  background-color: var(--ui-surface);
+  background-image: linear-gradient(145deg, rgba(42, 32, 57, .97), rgba(29, 22, 41, .98));
+  border: 2px solid;
+  border-color: #66527e #34283f #34283f #66527e;
+  border-radius: var(--ui-radius);
+  box-shadow: 0 0 0 1px #100c17, var(--ui-shadow), inset 1px 1px rgba(229, 211, 247, .055), inset -1px -1px rgba(8, 5, 13, .3);
+}
+.mc-header {
+  min-height: 76px;
+  padding: 14px 18px;
+  gap: 16px;
+  background-image: linear-gradient(110deg, #2a2039, #21192e 68%, #261d34);
+  border-color: var(--ui-border-soft);
+  box-shadow: var(--ui-shadow), inset 0 1px rgba(239, 225, 255, .05);
+}
+.mc-header::before { width: 4px; background: var(--ui-accent-soft); box-shadow: none; }
+.mc-title { color: #d5c1e8; font-size: clamp(19px, 2vw, 24px); text-shadow: 0 2px 0 #171020; }
+.mc-sub { color: var(--ui-text-muted); }
+.mc-header-actions { gap: 7px; }
+
+.mc-panel-header {
+  min-height: 54px;
+  padding: 11px 14px;
+  gap: 12px;
+  background: linear-gradient(100deg, #2c223c, #251c34);
+  border-bottom: 1px solid var(--ui-border);
+}
+.mc-panel-title { color: #d9c9e9; }
+.mc-panel-main-title { color: #e2c98e; font-size: 12px; letter-spacing: .45px; }
+.mc-panel-sub-title { color: var(--ui-text-muted); }
+.mc-section-header {
+  min-height: 34px;
+  padding: 7px 9px;
+  color: #dfcda0;
+  background: rgba(180, 154, 210, .07);
+  border-bottom: 1px solid var(--ui-border);
+  letter-spacing: .35px;
+}
+
+/* Shared field geometry and focus state. */
+.mc-input,
+.mc-bot-select,
+.mc-transfer-command-input,
+.mc-transfer-threshold-input-wrap input,
+select,
+textarea {
+  min-height: 36px;
+  color: var(--ui-text);
+  background-color: var(--ui-surface-inset);
+  border: 1px solid var(--ui-border-soft);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .25);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+.mc-input::placeholder,
+.mc-transfer-command-input::placeholder { color: var(--ui-text-dim); opacity: 1; }
+.mc-input:focus,
+.mc-bot-select:focus,
+.mc-transfer-command-input:focus,
+.mc-transfer-threshold-input-wrap input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ui-accent);
+  outline: 2px solid rgba(180, 154, 210, .2);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px rgba(180, 154, 210, .12), inset 0 1px 3px rgba(0, 0, 0, .25);
+}
+.mc-form { padding: 14px; gap: 10px; }
+.mc-chest-check { margin: 0 14px; }
+.mc-chest-check > summary { cursor: pointer; }
+.mc-chest-check > summary:focus-visible { outline: 2px solid var(--ui-accent-soft); }
+.mc-chest-check > .mc-form {
+  border: 1px solid var(--ui-border);
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+}
+.mc-chest-check-fields {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.mc-chest-check-fields .mc-form-group { min-width: 0; }
+.mc-chest-check-fields > .mc-btn { justify-self: start; }
+.mc-chest-check-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc-chest-check p { margin: 0; overflow-wrap: anywhere; }
+.mc-chest-check p.status-success { color: var(--ui-success); }
+.mc-chest-check p.status-error { color: var(--ui-danger); }
+.mc-form-group { gap: 5px; }
+.mc-form-group label,
+.mc-storage-transfer-controls label { color: #d0c4dc; }
+.mc-form-group small,
+.mc-storage-transfer-heading p,
+.mc-storage-transfer-help { color: var(--ui-text-muted); }
+.mc-form-row { gap: 10px; }
+.mc-form-buttons { gap: 8px; }
+
+/* Matching tabs, bot picker, and compact metric cards. */
+.mc-tabs-container {
+  padding: 10px 12px 7px;
+  background: #21192e;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}
+.mc-tabs-title { color: #dfcda0; }
+.mc-tabs-help { color: var(--ui-text-muted); }
+.mc-tabs { gap: 6px; scrollbar-color: var(--ui-border-soft) var(--ui-surface-inset); }
+.mc-tab {
+  min-height: 34px;
+  padding: 7px 11px;
+  color: var(--ui-text-muted);
+  background: #292137;
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  text-shadow: none;
+  transition: color .16s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+.mc-tab:hover { color: var(--ui-text); background: #342844; border-color: var(--ui-border-soft); }
+.mc-tab.active {
+  color: #efe1f7;
+  background: #48365f;
+  border-color: #a78bc8;
+  box-shadow: inset 0 -2px #c3a9df, 0 2px 7px rgba(8, 5, 14, .24);
+}
+.mc-bot-picker {
+  gap: 10px 14px;
+  padding: 13px 15px;
+  background-image: linear-gradient(120deg, #2a2039, #21192e);
+}
+.mc-bot-picker-heading h2 { color: #dfcda0; font-family: var(--font-pixel); font-size: 13px; }
+.mc-bot-picker-heading p,
+.mc-bot-count,
+.mc-bot-selection-copy small { color: var(--ui-text-muted); }
+.mc-bot-count,
+.mc-bot-selection {
+  background: var(--ui-surface-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+}
+.mc-bot-count strong { color: #c6addd; }
+.mc-bot-select { min-height: 38px; padding: 8px 10px; }
+.mc-bot-selection { border-left: 3px solid var(--ui-accent-soft); }
+.mc-bot-scope { color: var(--ui-text-muted); }
+.mc-hud-grid { gap: 10px; }
+.mc-hud-card {
+  min-height: 104px;
+  padding: 12px 14px;
+  background-image: linear-gradient(145deg, #2a2039, #21192e);
+}
+.mc-hud-icon { background-color: #342744; border-color: var(--ui-border); box-shadow: inset 0 1px rgba(255,255,255,.06); }
+.mc-hud-label { color: var(--ui-text-muted); letter-spacing: .55px; }
+.mc-hud-value { color: #e5d8ef; }
+.mc-hud-sub { color: #b9adc8; }
+
+/* Console, farm controls, skills and chat share aligned section edges. */
+.mc-workspace { gap: 12px; }
+.mc-console-panel,
+.mc-settings-panel { min-width: 0; border-color: var(--ui-border); }
+.mc-console-panel.log-expanded {
+  background: var(--ui-surface);
+  border-color: var(--ui-border-soft);
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(12, 8, 18, .85), 0 18px 52px rgba(0, 0, 0, .48);
+}
+.mc-console {
+  color: #d5c9e2;
+  background-color: #171220;
+  background-image: linear-gradient(rgba(23, 18, 32, .96), rgba(23, 18, 32, .96)), var(--px-deepslate);
+  border: 1px solid #3d304e;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, .3);
+  line-height: 1.55;
+}
+.mc-toolbar,
+.mc-chat-bar {
+  background: #251c33;
+  border-color: var(--ui-border);
+}
+.mc-toolbar { gap: 8px 10px; padding: 10px 12px; }
+.mc-toolbar-title { color: #dfcda0; letter-spacing: .55px; }
+.mc-action-target { color: var(--ui-text-muted); }
+.mc-hotbar-items { gap: 7px; }
+.mc-more-actions summary {
+  min-height: 36px;
+  padding: 7px 10px;
+  color: #dfd1eb;
+  background: #30253f;
+  border: 1px solid var(--ui-border-soft);
+  border-radius: 5px;
+  background-image: linear-gradient(rgba(48, 37, 63, .92), rgba(48, 37, 63, .92)), var(--ui-rpg-texture);
+  background-size: auto, 512px 512px;
+  background-blend-mode: normal, soft-light;
+}
+.mc-more-actions summary::after { color: #dec896; }
+.mc-more-actions-list {
+  gap: 6px;
+  padding: 7px;
+  background: #21192e;
+  border: 1px solid var(--ui-border-soft);
+  border-radius: 6px;
+  box-shadow: var(--ui-shadow);
+}
+.mc-skill-bar {
+  gap: 7px;
+  padding: 8px;
+  background-color: #21192e;
+  background-image: linear-gradient(rgba(33, 25, 46, .95), rgba(33, 25, 46, .95)), var(--px-rune);
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  outline: 0;
+  box-shadow: inset 0 1px rgba(239, 225, 255, .035);
+}
+.mc-skill-title { color: #d5c0e8; background: #2a2039; border-color: var(--ui-border-soft); border-radius: 4px; }
+.mc-skill-slot { gap: 5px; padding: 3px 4px; background: #191422; border-color: #3b2f4b; border-radius: 5px; box-shadow: none; }
+.mc-skill-slot:has(.mc-skill-check:checked) { border-color: #866ca6; box-shadow: inset 0 0 0 1px rgba(180, 154, 210, .18); }
+.mc-skill-check { border-color: #655176; border-radius: 3px; }
+.mc-skill-check:checked { background-color: #866ca6; border-color: #c5a8e0; }
+.mc-skill-cycle { gap: 7px; padding: 5px 6px; background: #191422; border-color: var(--ui-border); border-radius: 5px; }
+.mc-skill-save-status { max-width: 210px; color: var(--ui-text-muted); }
+.mc-chat-bar { gap: 8px; padding: 9px 11px; border-top: 1px solid var(--ui-border); border-radius: 0 0 6px 6px; }
+.mc-chat-bar .mc-input { min-height: 38px; }
+
+/* Uniform buttons: same type scale and outline, with restrained semantic hues. */
+.mc-btn {
+  min-height: 36px;
+  padding: 7px 11px;
+  color: #e2d7ed !important;
+  background-color: #49385f;
+  border: 1px solid #8a739e;
+  border-radius: 5px;
+  outline: 0;
+  box-shadow: 0 2px 0 rgba(8, 5, 14, .38), inset 0 1px rgba(255, 255, 255, .08);
+  font-family: var(--font-pixel) !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-shadow: 0 1px 1px rgba(14, 9, 22, .65);
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease, filter .16s ease;
+}
+.mc-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.mc-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 1px 3px rgba(0,0,0,.3); }
+.mc-btn:focus-visible,
+.mc-tab:focus-visible,
+.mc-more-actions summary:focus-visible,
+.mc-btn-pw-eye:focus-visible,
+.mc-btn-close:focus-visible { outline: 2px solid #c4a8de; outline-offset: 2px; }
+.mc-btn-sm { min-height: 34px; padding: 6px 9px; font-size: 11px; }
+.mc-btn-green, .mc-btn-emerald, .mc-btn-skill-save, .mc-transfer-save { background-color: #443454; border-color: #a78bc8; }
+.mc-btn-red, .mc-btn-log-clear { background-color: #4a3558; border-color: #b099c5; }
+.mc-btn-yellow, .mc-btn-gold-btn, .mc-btn-sit { background-color: #554061; border-color: #c0a9d7; }
+.mc-btn-diamond, .mc-btn-blue, .mc-btn-home, .mc-btn-log-expand { background-color: #44385e; border-color: #a595ca; }
+.mc-btn-sword { background-color: #4d375d; border-color: #b198cc; }
+.mc-btn-compass, .mc-log-controls-toggle { background-color: #433552; border-color: #a790c8; }
+.mc-btn-skills, .mc-btn-skill, .mc-btn-skill-toggle, .mc-btn-item { background-color: #49385f; border-color: #806a96; }
+.mc-btn-green:hover:not(:disabled), .mc-btn-emerald:hover:not(:disabled), .mc-btn-skill-save:hover:not(:disabled), .mc-transfer-save:hover:not(:disabled) { background-color: #57436d; }
+.mc-btn-red:hover:not(:disabled), .mc-btn-log-clear:hover:not(:disabled) { background-color: #60446a; }
+.mc-btn-yellow:hover:not(:disabled), .mc-btn-gold-btn:hover:not(:disabled), .mc-btn-sit:hover:not(:disabled) { background-color: #685174; }
+.mc-btn-diamond:hover:not(:disabled), .mc-btn-blue:hover:not(:disabled), .mc-btn-home:hover:not(:disabled), .mc-btn-log-expand:hover:not(:disabled) { background-color: #574a76; }
+.mc-btn-sword:hover:not(:disabled) { background-color: #62466d; }
+.mc-btn-compass:hover:not(:disabled), .mc-log-controls-toggle:hover:not(:disabled) { background-color: #59486e; }
+.mc-btn-skills:hover:not(:disabled), .mc-btn-skill:hover:not(:disabled), .mc-btn-skill-toggle:hover:not(:disabled), .mc-btn-item:hover:not(:disabled) { background-color: #594572; }
+.mc-btn:disabled { filter: saturate(.55); opacity: .62; }
+.mc-btn-pw-eye,
+.mc-btn-close {
+  color: var(--ui-text-muted);
+  background: #30253f;
+  border: 1px solid var(--ui-border-soft);
+  border-radius: 5px;
+  box-shadow: 0 2px 0 rgba(8, 5, 14, .3);
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.mc-btn-pw-eye:hover,
+.mc-btn-close:hover { background: #3a2c4c; border-color: var(--ui-accent); }
+.mc-checkbox-label input[type="checkbox"],
+.mc-recovery-toggle input { accent-color: #9c83bb; }
+.mc-live-status { color: var(--ui-text-muted); border-color: var(--ui-border); }
+.mc-live-dot { background: #b59a6d; }
+.mc-live-status.connected .mc-live-dot { background: #91c6a2; box-shadow: 0 0 0 3px rgba(145, 198, 162, .13); }
+.mc-live-status:not(.connected) .mc-live-dot { background: #d3ad83; }
+
+/* Reuse the same inset and border language for storage, recovery, and alerts. */
+.mc-storage-transfer-panel { gap: 13px; padding: 16px 18px; }
+.mc-storage-transfer-panel:focus-within { border-color: var(--ui-accent); box-shadow: 0 0 0 3px rgba(180, 154, 210, .12), var(--ui-shadow); }
+.mc-storage-transfer-heading { gap: 14px; }
+.mc-storage-transfer-heading h2 { color: #dfcda0; font-size: 13px; }
+.mc-transfer-switch,
+.mc-recovery-toggle {
+  color: var(--ui-text-muted);
+  background: #1b1528;
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+}
+.mc-transfer-switch { min-height: 40px; padding: 6px 10px; }
+.mc-transfer-switch:has(input:checked) { color: #d6ebdc; background: #243a35; border-color: #6e9b88; box-shadow: inset 0 0 0 1px rgba(148, 201, 168, .1); }
+.mc-transfer-switch input:checked { background-color: #527b68; border-color: #96c4a6; }
+.mc-transfer-fields { gap: 9px; padding: 10px; background: #1b1528; border: 1px solid var(--ui-border); border-left: 3px solid #8873a3; border-radius: 5px; }
+.mc-transfer-command-input,
+.mc-transfer-threshold-input-wrap input { min-height: 40px; padding: 9px 11px; color: #e8d9c2; background: var(--ui-surface-inset); border: 1px solid var(--ui-border-soft); border-radius: 5px; }
+.mc-transfer-save { min-height: 38px; min-width: 148px; padding: 7px 12px; border: 1px solid #719989; border-radius: 5px; box-shadow: 0 2px 0 rgba(8, 5, 14, .38); font: 600 11px/1.25 var(--font-pixel); }
+.mc-transfer-fields[hidden], .mc-danger-zone[hidden] { display: none !important; }
+.mc-danger-zone { padding: 10px; background: #2b1d2a; border: 1px solid #68445a; border-radius: 6px; }
+.mc-danger-zone strong { color: #e0b7c8; }
+.mc-danger-zone small { color: var(--ui-text-muted); }
+.mc-recovery-toggle { padding: 9px 11px; }
+.mc-recovery-toggle strong { color: #d9cde4; }
+.mc-recovery-toggle small { color: var(--ui-text-muted); }
+.mc-bot-count { padding: 5px 8px; }
+.mc-save-status, .mc-storage-transfer-help { color: var(--ui-text-muted); }
+.mc-save-status.status-success, .mc-storage-transfer-help.status-success { color: var(--ui-success); }
+.mc-save-status.status-error, .mc-storage-transfer-help.status-error { color: var(--ui-danger); }
+
+/* Dialog and footer follow the same spacing and surface treatment. */
+.mc-modal-backdrop { background: rgba(8, 5, 13, .72); backdrop-filter: blur(4px); }
+.mc-modal-box {
+  padding: 18px;
+  background: linear-gradient(145deg, #2a2039, #1d1629);
+  border: 1px solid var(--ui-border-soft);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.42);
+}
+.mc-modal-header { padding-bottom: 12px; border-bottom: 1px solid var(--ui-border); }
+.mc-modal-title { color: #e2cfa2; }
+.mc-btn-close { width: 34px; height: 34px; color: var(--ui-text-muted); background: #30253f; border: 1px solid var(--ui-border-soft); border-radius: 5px; }
+.mc-footer { padding: 10px 13px; background: #21192e; border-radius: var(--ui-radius); color: var(--ui-text-muted); }
+.mc-footer-right { color: var(--ui-text-muted); }
+
+/* Replace movement and shake effects with one calm, arcane glow language. */
+@keyframes uiMysticIconGlow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(180, 154, 210, .34)); opacity: .94; }
+  50% { filter: drop-shadow(0 0 6px rgba(201, 174, 232, .88)) drop-shadow(0 0 13px rgba(138, 106, 208, .42)); opacity: 1; }
+}
+@keyframes uiMysticSurfaceGlow {
+  0%, 100% { box-shadow: var(--ui-shadow), inset 0 1px rgba(239, 225, 255, .035); }
+  50% { box-shadow: 0 0 0 1px rgba(180, 154, 210, .22), 0 0 18px rgba(151, 117, 192, .28), inset 0 1px rgba(239, 225, 255, .08); }
+}
+@keyframes uiMysticButtonGlow {
+  0%, 100% { box-shadow: 0 2px 0 rgba(8, 5, 14, .38), 0 0 0 rgba(180, 154, 210, 0); }
+  50% { box-shadow: 0 2px 0 rgba(8, 5, 14, .38), 0 0 12px rgba(180, 154, 210, .55), inset 0 0 0 1px rgba(224, 204, 245, .25); }
+}
+@keyframes uiMysticGlowIn {
+  0% { opacity: .82; filter: drop-shadow(0 0 1px rgba(180, 154, 210, .18)); }
+  100% { opacity: 1; filter: drop-shadow(0 0 5px rgba(180, 154, 210, .48)); }
+}
+@keyframes uiMysticHalo {
+  0%, 100% { opacity: .18; filter: drop-shadow(0 0 3px rgba(180, 154, 210, .25)); }
+  50% { opacity: .55; filter: drop-shadow(0 0 10px rgba(180, 154, 210, .78)); }
+}
+@keyframes uiMysticTextGlow {
+  0%, 100% { text-shadow: 0 0 2px rgba(180, 154, 210, .25); }
+  50% { text-shadow: 0 0 5px rgba(210, 187, 238, .8), 0 0 11px rgba(138, 106, 208, .48); }
+}
+@keyframes uiMysticDangerGlow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(194, 118, 151, .25)); }
+  50% { filter: drop-shadow(0 0 7px rgba(220, 145, 177, .72)); }
+}
+
+.mc-header,
+.mc-bot-picker,
+.mc-hud-card,
+.mc-console-panel,
+.mc-settings-panel,
+.mc-footer,
+.mc-login-card { animation: uiMysticGlowIn .48s ease-out both !important; }
+.mc-header { animation-name: uiMysticSurfaceGlow !important; animation-duration: 3.2s !important; animation-iteration-count: infinite !important; }
+.mc-console-panel.log-expanded { animation: uiMysticGlowIn .35s ease-out both !important; }
+.mc-enchanted-book,
+.mc-enchanted-book .px-icon,
+.mc-dirt-icon,
+.mc-hud-icon .px-icon,
+.mc-live-dot,
+.mc-skill-title .px-icon,
+.mc-btn:hover .item-icon,
+.mc-btn:hover .btn-icon,
+.mc-btn-close:hover .px-icon,
+.mc-btn-skill .item-icon,
+.mc-btn-skill-toggle.active .px-cycle,
+.mc-transfer-save.is-saving .btn-icon {
+  animation: uiMysticIconGlow 2.2s ease-in-out infinite !important;
+}
+.mc-hud-grid .mc-hud-card .mc-hud-icon .px-icon { animation: uiMysticIconGlow 2.2s ease-in-out infinite !important; }
+.mc-live-status.connected .mc-live-dot,
+.mc-live-status:not(.connected) .mc-live-dot { animation: uiMysticIconGlow 2s ease-in-out infinite !important; }
+.mc-live-status:not(.connected) .mc-live-dot { filter: hue-rotate(300deg); }
+.mc-btn:hover:not(:disabled),
+.mc-more-actions summary:hover,
+.mc-btn-skill-toggle.active { animation: uiMysticButtonGlow 1.8s ease-in-out infinite !important; transform: none !important; }
+.mc-btn:active:not(:disabled) { transform: none !important; }
+.mc-btn-green::before,
+.mc-btn-emerald::before,
+.mc-transfer-save::before {
+  top: 0; right: 0; bottom: 0; left: 0; width: auto;
+  transform: none !important;
+  background: radial-gradient(ellipse at center, rgba(196, 166, 226, .28), transparent 72%);
+  opacity: 0;
+}
+.mc-btn-green:hover:not(:disabled)::before,
+.mc-btn-emerald:hover:not(:disabled)::before,
+.mc-transfer-save:hover:not(:disabled)::before { animation: uiMysticHalo 1.8s ease-in-out infinite !important; }
+.mc-btn-skill::before { animation: none !important; }
+.mc-tab.active { animation: uiMysticButtonGlow 1.8s ease-in-out infinite !important; }
+.mc-modal-backdrop:not(.hidden) .mc-modal-box,
+.mc-storage-transfer-help.status-success { animation: uiMysticGlowIn .42s ease-out both !important; }
+.mc-login-error:not(:empty) { animation: uiMysticDangerGlow 1.5s ease-in-out infinite !important; }
+.mc-obfuscated { animation: uiMysticTextGlow 1.8s ease-in-out infinite !important; }
+.mc-header::after { transform: none !important; animation: uiMysticHalo 2.4s ease-in-out infinite !important; }
+.log-entry { animation: uiMysticGlowIn .3s ease-out both !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Subtle seamless rune-stone grain keeps large surfaces from feeling blank. */
+body {
+  background-image:
+    var(--ui-rpg-texture),
+    radial-gradient(ellipse at 80% 0, rgba(128, 94, 167, .18), transparent 36%),
+    radial-gradient(ellipse at 12% 28%, rgba(76, 58, 105, .14), transparent 42%),
+    linear-gradient(160deg, #181222, #120e1b 68%, #191225);
+  background-size: 512px 512px, auto, auto, auto;
+  background-blend-mode: screen, normal, normal, normal;
+}
+.mc-login-body {
+  background-image:
+    var(--ui-rpg-texture),
+    radial-gradient(ellipse at 80% 0, rgba(128, 94, 167, .18), transparent 36%),
+    linear-gradient(160deg, #181222, #120e1b 68%, #191225);
+  background-size: 512px 512px, auto, auto;
+  background-blend-mode: screen, normal, normal;
+}
+.mc-panel,
+.mc-storage-transfer-panel {
+  background-image:
+    var(--ui-rpg-texture),
+    linear-gradient(145deg, #2a2039, #1d1629);
+  background-size: 512px 512px, auto;
+  background-blend-mode: screen, normal;
+  border-color: #715c89 #362941 #362941 #715c89;
+  box-shadow: 0 0 0 1px #100c17, var(--ui-shadow), inset 1px 1px rgba(229, 211, 247, .07), inset -1px -1px rgba(8, 5, 13, .3), inset 0 0 0 2px rgba(180, 154, 210, .055);
+}
+.mc-header,
+.mc-panel-header,
+.mc-section-header,
+.mc-toolbar,
+.mc-chat-bar,
+.mc-tabs-container,
+.mc-hud-card,
+.mc-bot-selection,
+.mc-skill-bar,
+.mc-skill-slot,
+.mc-skill-cycle,
+.mc-transfer-fields,
+.mc-transfer-switch,
+.mc-modal-box,
+.mc-footer,
+.mc-more-actions-list {
+  background-image: var(--ui-rpg-texture), linear-gradient(145deg, #2a2039, #1d1629);
+  background-size: 512px 512px, auto;
+  background-blend-mode: screen, normal;
+}
+.mc-danger-zone,
+.mc-recovery-toggle,
+.mc-bot-count {
+  background-image: var(--ui-rpg-texture), linear-gradient(145deg, #261d32, #1d1629);
+  background-size: 512px 512px, auto;
+  background-blend-mode: screen, normal;
+}
+.mc-section-header { border-radius: 4px 4px 0 0; }
+.mc-storage-transfer-panel, .mc-bot-picker, .mc-console-panel, .mc-settings-panel,
+.mc-hud-card, .mc-footer, .mc-modal-box { border-color: #715c89 #362941 #362941 #715c89; }
+.mc-console-panel.log-expanded { border-width: 2px; }
+.mc-panel-header { border-bottom-color: rgba(137, 111, 166, .55); }
+.mc-console {
+  background-image: var(--ui-rpg-art), var(--ui-rpg-texture), linear-gradient(#171220, #171220);
+  background-size: min(34vw, 390px) min(34vw, 390px), 512px 512px, auto;
+  background-position: right 24px bottom 16px, 0 0, 0 0;
+  background-repeat: no-repeat, repeat, repeat;
+  background-blend-mode: screen, screen, normal;
+}
+.mc-input,
+.mc-bot-select,
+.mc-transfer-command-input,
+.mc-transfer-threshold-input-wrap input,
+select,
+textarea {
+  background-image: var(--ui-rpg-texture), linear-gradient(#171121, #171121);
+  background-size: 512px 512px, auto;
+  background-blend-mode: screen, normal;
+}
+.mc-input, .mc-bot-select, .mc-transfer-command-input, .mc-transfer-threshold-input-wrap input {
+  border-width: 2px;
+  border-color: #574563 #31263c #31263c #574563;
+}
+.mc-tab {
+  background-image: var(--ui-rpg-texture), linear-gradient(#292037, #292037);
+  background-size: 512px 512px, auto;
+  background-blend-mode: screen, normal;
+}
+.mc-tab.active { background-image: var(--ui-rpg-texture), linear-gradient(#48365f, #48365f); background-blend-mode: screen, normal; }
+.mc-btn::after {
+  background-image: var(--ui-rpg-texture), linear-gradient(rgba(35, 24, 51, .12), rgba(35, 24, 51, .12));
+  background-size: 512px 512px, auto;
+  background-blend-mode: screen, normal;
+  opacity: .26;
+  mix-blend-mode: screen;
+}
+.mc-btn:hover:not(:disabled)::after { opacity: .38; }
+.mc-panel,
+.mc-storage-transfer-panel,
+.mc-tabs-container,
+.mc-bot-selection,
+.mc-skill-bar,
+.mc-transfer-fields { border-color: #544165; }
+.mc-panel-header,
+.mc-toolbar,
+.mc-chat-bar { border-color: #4d3b60; }
+.mc-btn { border-color: #806a96; }
+.mc-btn { border-width: 2px; border-color: #8b75a1 #3c2f4b #3c2f4b #8b75a1; }
+.mc-btn:focus-visible,
+.mc-tab:focus-visible,
+.mc-more-actions summary:focus-visible,
+.mc-input:focus-visible,
+.mc-bot-select:focus-visible,
+.mc-transfer-command-input:focus-visible,
+.mc-transfer-threshold-input-wrap input:focus-visible { outline-color: #b49ad2; }
+
+/* One shared arcane finish for every interactive button, independent of action. */
+.mc-btn,
+.mc-more-actions summary,
+.mc-btn-pw-eye,
+.mc-btn-close {
+  color: #e7dcf2 !important;
+  background-color: #40304f !important;
+  background-image: linear-gradient(rgba(70, 51, 91, .34), rgba(34, 24, 49, .42)), url('/assets/textures/button-amethyst.png?v=unified-purple-1') !important;
+  background-size: auto, 32px 32px !important;
+  background-blend-mode: normal, normal !important;
+  border-color: #a58cbd #392b49 #392b49 #a58cbd !important;
+  text-shadow: 1px 1px 0 rgba(18, 12, 28, .78);
+}
+.mc-btn:hover:not(:disabled),
+.mc-more-actions summary:hover,
+.mc-btn-pw-eye:hover,
+.mc-btn-close:hover {
+  color: #f0e7fa !important;
+  background-color: #59416e !important;
+  background-image: linear-gradient(rgba(104, 75, 132, .36), rgba(50, 34, 70, .46)), url('/assets/textures/button-amethyst.png?v=unified-purple-1') !important;
+  border-color: #cfb7e7 !important;
+  box-shadow: inset 0 0 0 1px rgba(230, 211, 250, .25), 0 0 12px rgba(168, 128, 207, .42);
+}
+.mc-btn:active:not(:disabled),
+.mc-more-actions[open] summary {
+  background-color: #342541 !important;
+  border-color: #8e75a8 #30223c #30223c #8e75a8 !important;
+}
+.mc-btn:disabled { filter: grayscale(.35) brightness(.82); }
+.mc-btn .px-icon,
+.mc-btn-pw-eye .px-icon,
+.mc-btn-close .px-icon {
+  filter: grayscale(1) sepia(.34) hue-rotate(222deg) saturate(.72) brightness(1.18) drop-shadow(1px 1px 0 rgba(8, 5, 14, .9)) !important;
+}
+.mc-more-actions summary::after { color: #d7c4eb !important; }
+
+@media (max-width: 900px) {
+  .mc-hud-card { min-height: 94px; }
+  .mc-storage-transfer-controls { grid-template-columns: minmax(0, 1fr) minmax(110px, 150px); }
+  .mc-transfer-save { grid-column: 1 / -1; justify-self: stretch; }
+}
+@media (max-width: 640px) {
+  .mc-container { gap: 10px; }
+  .mc-header { padding: 12px; gap: 10px; }
+  .mc-panel-header { padding: 10px; }
+  .mc-hud-grid { gap: 7px; }
+  .mc-hud-card { min-height: 86px; padding: 9px; }
+  .mc-toolbar { gap: 7px; padding: 9px; }
+  .mc-chat-bar { gap: 7px; }
+  .mc-skill-bar { gap: 6px; padding: 7px; }
+  .mc-storage-transfer-panel { gap: 10px; padding: 12px; }
+  .mc-storage-transfer-heading { align-items: flex-start; flex-direction: column; }
+  .mc-storage-transfer-controls { grid-template-columns: minmax(0, 1fr); }
+  .mc-transfer-save { grid-column: 1; }
+}
+
+/* Align the selected-bot card with the label + selector block beside it. */
+.mc-bot-picker { align-items: stretch; }
+.mc-bot-selection {
+  align-self: stretch;
+  margin-top: 12px;
+  min-height: 0;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  .mc-bot-selection { margin-top: 0; }
+}
+
+/* Distinct hover rhythms, all using the same quiet violet glow. */
+@keyframes uiButtonPulse { 0%, 100% { box-shadow: 0 2px 0 rgba(8,5,14,.4), 0 0 4px rgba(180,154,210,.18); } 50% { box-shadow: 0 2px 0 rgba(8,5,14,.4), 0 0 15px rgba(190,158,226,.72), inset 0 0 0 1px rgba(237,220,255,.36); } }
+@keyframes uiButtonOrbit { 0%, 100% { box-shadow: 0 2px 0 rgba(8,5,14,.4), 0 0 5px rgba(180,154,210,.2); } 50% { box-shadow: 0 2px 0 rgba(8,5,14,.4), 0 0 13px rgba(153,126,194,.68), inset 0 0 0 1px rgba(220,202,241,.34); } }
+@keyframes uiButtonThrob { 0%, 100% { box-shadow: 0 2px 0 rgba(8,5,14,.4), 0 0 3px rgba(180,154,210,.16); } 50% { box-shadow: 0 2px 0 rgba(8,5,14,.4), 0 0 11px rgba(177,145,216,.65), inset 0 0 0 1px rgba(224,207,245,.32); } }
+@keyframes uiButtonSpark { 0%, 100% { box-shadow: 0 2px 0 rgba(8,5,14,.4), 0 0 4px rgba(180,154,210,.2); } 45%, 55% { box-shadow: 0 2px 0 rgba(8,5,14,.4), 0 0 17px rgba(202,174,235,.76), inset 0 0 0 1px rgba(237,220,255,.4); } }
+@keyframes uiIconLift { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
+@keyframes uiIconTurn { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(12deg) scale(1.08); } 100% { transform: rotate(0) scale(1); } }
+@keyframes uiIconTap { 0%, 100% { transform: scale(1); } 35% { transform: scale(.82); } 70% { transform: scale(1.12); } }
+@keyframes uiIconWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+@keyframes uiIconTwinkle { 0%, 100% { transform: scale(1); opacity: .82; } 50% { transform: scale(1.18); opacity: 1; } }
+@keyframes uiIconSpin { to { transform: rotate(360deg); } }
+
+.mc-btn:hover:not(:disabled),
+.mc-more-actions summary:hover,
+.mc-btn-pw-eye:hover,
+.mc-btn-close:hover {
+  box-shadow: 0 2px 0 rgba(8,5,14,.4), 0 0 12px rgba(180,154,210,.46), inset 0 0 0 1px rgba(224,204,245,.24);
+}
+.mc-btn:hover:not(:disabled) { animation: uiButtonPulse 1.8s ease-in-out infinite !important; }
+#btn-start-all:hover:not(:disabled) { animation-name: uiButtonPulse !important; }
+#btn-restart-all:hover:not(:disabled) { animation-name: uiButtonOrbit !important; }
+#btn-stop-all:hover:not(:disabled),
+#btn-delete-selected:hover:not(:disabled),
+#btn-clear-logs:hover:not(:disabled) { animation-name: uiButtonThrob !important; }
+#btn-open-add-bot:hover:not(:disabled),
+#btn-download-logs:hover:not(:disabled),
+#btn-save-skill:hover:not(:disabled) { animation-name: uiButtonSpark !important; }
+.mc-more-actions summary:hover,
+.mc-btn-pw-eye:hover,
+.mc-btn-close:hover { animation: uiButtonOrbit 1.9s ease-in-out infinite !important; }
+
+.mc-btn:hover:not(:disabled) .px-play,
+.mc-btn:hover:not(:disabled) .px-farm,
+.mc-btn:hover:not(:disabled) .px-home,
+.mc-btn:hover:not(:disabled) .px-download,
+.mc-btn:hover:not(:disabled) .px-save,
+.mc-btn:hover:not(:disabled) .px-plus,
+.mc-btn:hover:not(:disabled) .px-bolt { animation: uiIconLift .72s ease-in-out infinite !important; }
+.mc-btn:hover:not(:disabled) .px-restart,
+.mc-btn:hover:not(:disabled) .px-expand,
+.mc-btn:hover:not(:disabled) .px-rpg,
+.mc-btn:hover:not(:disabled) .px-skill-1,
+.mc-btn:hover:not(:disabled) .px-skill-3 { animation: uiIconTurn .9s ease-in-out infinite !important; }
+.mc-btn:hover:not(:disabled) .px-stop,
+.mc-btn:hover:not(:disabled) .px-cycle,
+.mc-btn:hover:not(:disabled) .px-send { animation: uiIconTap .8s ease-in-out infinite !important; }
+.mc-btn:hover:not(:disabled) .px-trash,
+.mc-btn:hover:not(:disabled) .px-clear,
+.mc-btn:hover:not(:disabled) .px-sit { animation: uiIconWiggle .42s ease-in-out infinite !important; }
+.mc-btn:hover:not(:disabled) .px-target,
+.mc-btn:hover:not(:disabled) .px-skill-2,
+.mc-btn:hover:not(:disabled) .px-skill-4 { animation: uiIconTwinkle .9s ease-in-out infinite !important; }
+.mc-btn:hover:not(:disabled) .px-compass { animation: uiIconSpin 2.4s linear infinite !important; }
+.mc-btn-pw-eye:hover .px-icon { animation: uiIconTwinkle .9s ease-in-out infinite !important; }
+.mc-btn-close:hover .px-close { animation: uiIconTurn .9s ease-in-out infinite !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-btn:hover:not(:disabled), .mc-more-actions summary:hover,
+  .mc-btn-pw-eye:hover, .mc-btn-close:hover,
+  .mc-btn:hover:not(:disabled) .px-icon { animation: none !important; }
+}
+
+/* Compact, regular quick-action grid; remove the extra-command trigger. */
+.mc-hotbar-items {
+  grid-template-columns: repeat(3, minmax(0, 200px));
+  justify-content: start;
+  gap: 7px;
+  max-width: 614px;
+}
+.mc-hotbar-items > .mc-btn-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.mc-hotbar-items > .mc-btn-item .px-icon { width: 18px; height: 18px; }
+.mc-hotbar-items > .mc-more-actions { display: none !important; }
+
+/* Keep the skill title and its three controls on one tidy header row. */
+.mc-skill-bar {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 7px;
+}
+.mc-skill-title { grid-column: 1 / 3; grid-row: 1; }
+.mc-skill-slot { grid-row: 2; min-width: 0; }
+.mc-skill-cycle {
+  grid-column: 3 / -1;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.mc-skill-cycle > .mc-btn-skill-toggle,
+.mc-skill-cycle > .mc-btn-skill-save {
+  width: 136px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 7px;
+  font-size: 10px;
+}
+.mc-console-panel.log-expanded .mc-skill-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mc-console-panel.log-expanded .mc-skill-title { grid-column: 1 / 3; grid-row: 1; }
+.mc-console-panel.log-expanded .mc-skill-cycle { grid-column: 3 / -1; grid-row: 1; }
+
+@media (max-width: 640px) {
+  .mc-hotbar-items { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .mc-skill-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mc-skill-title { grid-column: 1 / -1; grid-row: 1; }
+  .mc-skill-slot { grid-row: auto; }
+  .mc-skill-cycle {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: stretch;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .mc-skill-cycle > .mc-btn-skill-toggle,
+  .mc-skill-cycle > .mc-btn-skill-save { width: auto; flex: 1 1 132px; }
+  .mc-console-panel.log-expanded .mc-skill-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mc-console-panel.log-expanded .mc-skill-title { grid-column: 1 / -1; grid-row: 1; }
+  .mc-console-panel.log-expanded .mc-skill-cycle { grid-column: 1 / -1; grid-row: auto; }
+}
+
+/* Farm shortcuts and skill settings share one aligned, divided footer row. */
+.mc-console-panel:not(.log-expanded) {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(0, 1.5fr);
+  grid-template-rows: auto minmax(390px, auto) auto auto;
+  gap: 0;
+  align-items: stretch;
+}
+.mc-console-panel:not(.log-expanded) > .mc-panel-header,
+.mc-console-panel:not(.log-expanded) > .mc-console,
+.mc-console-panel:not(.log-expanded) > .mc-chat-bar { grid-column: 1 / -1; }
+.mc-console-panel:not(.log-expanded) > .mc-panel-header { grid-row: 1; }
+.mc-console-panel:not(.log-expanded) > .mc-console { grid-row: 2; }
+.mc-console-panel:not(.log-expanded) > .mc-toolbar {
+  grid-column: 1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-content: start;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 2px solid #715c89;
+  border-right-width: 1px;
+}
+/* A prior fullscreen collapse may leave the DOM hidden flag set; restore both
+   groups in the normal dashboard view so the side-by-side layout has content. */
+.mc-console-panel:not(.log-expanded) > .mc-toolbar[hidden] { display: grid !important; }
+.mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-hotbar-items {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-width: none;
+}
+.mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-toolbar-title { margin: 0; }
+.mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-action-target { justify-self: end; }
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar {
+  grid-column: 2;
+  grid-row: 3;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  min-width: 0;
+  padding: 9px;
+  border: 2px solid #715c89;
+  border-left-width: 1px;
+  outline: 0;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-title {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-title small { display: none; }
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-slot {
+  grid-row: 2;
+  min-width: 0;
+  gap: 4px;
+  padding: 3px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-btn-skill {
+  min-width: 0;
+  min-height: 34px;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 6px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-sec {
+  width: 40px;
+  flex-basis: 40px;
+  padding: 3px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle {
+  grid-column: 3 / -1;
+  grid-row: 1;
+  justify-self: end;
+  flex-wrap: nowrap;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle > .mc-btn-skill-toggle,
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle > .mc-btn-skill-save {
+  width: clamp(112px, 14vw, 142px);
+  min-height: 32px;
+  padding: 4px 6px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar[hidden] { display: grid !important; }
+.mc-console-panel:not(.log-expanded) > .mc-chat-bar {
+  grid-row: 4;
+  border-top: 2px solid #715c89;
+}
+
+/* Apply the same two-column control layout while the journal is expanded. */
+.mc-console-panel.log-expanded:not(.controls-collapsed) {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(0, 1.5fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  align-items: stretch;
+}
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-panel-header,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-console,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-chat-bar { grid-column: 1 / -1; }
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-panel-header { grid-row: 1; }
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-console { grid-row: 2; }
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar {
+  grid-column: 1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  border: 2px solid #715c89;
+  border-right-width: 1px;
+}
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar .mc-hotbar-items {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: none;
+}
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar {
+  grid-column: 2;
+  grid-row: 3;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  min-width: 0;
+  border: 2px solid #715c89;
+  border-left-width: 1px;
+}
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-title {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-title small { display: none; }
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-slot { grid-row: 2; min-width: 0; gap: 4px; padding: 3px; }
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-btn-skill { min-width: 0; min-height: 30px; justify-content: center; gap: 3px; padding: 3px 4px; }
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-sec { width: 34px; flex-basis: 34px; padding: 2px; }
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle { grid-column: 3 / -1; grid-row: 1; justify-self: end; flex-wrap: nowrap; }
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle > .mc-btn-skill-toggle,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle > .mc-btn-skill-save { width: clamp(108px, 12vw, 138px); min-height: 29px; padding: 3px 5px; }
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-chat-bar { grid-row: 4; border-top: 2px solid #715c89; }
+
+@media (max-width: 1200px) {
+  .mc-console-panel:not(.log-expanded) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(390px, auto) auto auto auto;
+  }
+  .mc-console-panel:not(.log-expanded) > .mc-toolbar,
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar {
+    grid-column: 1;
+    border: 2px solid #715c89;
+  }
+  .mc-console-panel:not(.log-expanded) > .mc-toolbar { grid-row: 3; }
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar { grid-row: 4; }
+  .mc-console-panel:not(.log-expanded) > .mc-chat-bar { grid-row: 5; }
+  .mc-console-panel.log-expanded:not(.controls-collapsed) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  }
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar,
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar { grid-column: 1; border: 2px solid #715c89; }
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar { grid-row: 3; }
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar { grid-row: 4; }
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-chat-bar { grid-row: 5; }
+}
+@media (max-width: 640px) {
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-title { grid-column: 1 / -1; grid-row: 1; }
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-slot { grid-row: auto; }
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle { grid-column: 1 / -1; grid-row: 4; justify-self: stretch; justify-content: flex-start; flex-wrap: wrap; }
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-title { grid-column: 1 / -1; grid-row: 1; }
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-slot { grid-row: auto; }
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle { grid-column: 1 / -1; grid-row: 4; justify-self: stretch; justify-content: flex-start; flex-wrap: wrap; }
+}
+
+/* Compact, matching skill tiles: checkbox, number button, and time field. */
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-slot,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-slot {
+  display: grid;
+  grid-template-columns: 16px 42px 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 4px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-btn-skill,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-btn-skill {
+  display: inline-flex;
+  width: 42px;
+  min-width: 42px;
+  height: 34px;
+  min-height: 34px;
+  flex: 0 0 42px;
+  justify-content: center;
+  padding: 0;
+  font-size: 13px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-sec,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-sec {
+  width: 42px;
+  min-width: 42px;
+  flex: 0 0 42px;
+  padding: 3px 2px;
+}
+
+/* Stack each pair of numbered skills vertically in two compact columns. */
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  align-content: start;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-title,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-title {
+  grid-column: 1;
+  grid-row: 1;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle {
+  grid-column: 2;
+  grid-row: 1;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-slot-1,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-slot-1 { grid-column: 1; grid-row: 2; }
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-slot-2,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-slot-2 { grid-column: 1; grid-row: 3; }
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-slot-3,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-slot-3 { grid-column: 2; grid-row: 2; }
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-slot-4,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-slot-4 { grid-column: 2; grid-row: 3; }
+
+@media (max-width: 640px) {
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-title,
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-title { grid-column: 1 / -1; grid-row: 1; }
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle,
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    justify-self: stretch;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* Align the farm and skill headers, then give every skill tile equal space. */
+.mc-console-panel:not(.log-expanded) > .mc-toolbar,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 28px auto;
+  align-items: stretch;
+  gap: 8px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-toolbar-title,
+.mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-action-target,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar .mc-toolbar-title,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar .mc-action-target,
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-title,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-title {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-action-target,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar .mc-action-target {
+  justify-self: stretch;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-hotbar-items,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar .mc-hotbar-items {
+  grid-column: 1 / -1;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar {
+  grid-template-rows: 28px repeat(2, minmax(42px, 1fr));
+  align-content: stretch;
+  gap: 8px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-title,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-title {
+  grid-column: 1;
+  grid-row: 1;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: stretch;
+  width: 100%;
+  height: 28px;
+  min-width: 0;
+  padding: 0;
+  gap: 8px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle > .mc-btn-skill-toggle,
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle > .mc-btn-skill-save,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle > .mc-btn-skill-toggle,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle > .mc-btn-skill-save {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 28px;
+  min-height: 28px;
+  justify-content: center;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+.mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-slot,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-slot {
+  height: 100%;
+  min-height: 42px;
+}
+@media (max-width: 640px) {
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar,
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar {
+    grid-template-rows: 28px repeat(2, minmax(42px, 1fr)) auto;
+  }
+  .mc-console-panel:not(.log-expanded) > .mc-skill-bar .mc-skill-cycle,
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-skill-bar .mc-skill-cycle {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    height: auto;
+    min-height: 28px;
+    flex-wrap: wrap;
+  }
+  .mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-toolbar-title,
+  .mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-action-target,
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar .mc-toolbar-title,
+  .mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar .mc-action-target { padding: 3px 6px; font-size: 10px; }
+}
+
+/* Remove the journal search field visually and keep its controls on one row. */
+.mc-console-panel .mc-console-tools > .mc-log-search { display: none !important; }
+@media (min-width: 1101px) {
+  .mc-console-panel > .mc-panel-header { gap: 12px; }
+  .mc-console-panel > .mc-panel-header > .journal-title-wrap {
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+  .mc-console-panel > .mc-panel-header > .mc-console-tools {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  .mc-console-panel .mc-console-tools > .mc-log-count,
+  .mc-console-panel .mc-console-tools > .mc-checkbox-label,
+  .mc-console-panel .mc-console-tools > .mc-btn { flex: 0 0 auto; white-space: nowrap; }
+}
+
+/* Give the bot selector and selected-bot summary matching geometry. */
+.mc-bot-picker {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.mc-bot-picker > .mc-bot-select-label { grid-column: 1; grid-row: 2; }
+.mc-bot-picker > .mc-bot-select {
+  grid-column: 1;
+  grid-row: 3;
+  box-sizing: border-box;
+  height: 46px;
+  min-height: 46px;
+  padding: 6px 10px;
+}
+.mc-bot-picker > .mc-bot-selection {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: stretch;
+  box-sizing: border-box;
+  height: 46px;
+  min-height: 46px;
+  margin: 0;
+  padding: 4px 8px;
+  overflow: hidden;
+}
+.mc-bot-picker > .mc-bot-selection > #btn-delete-selected {
+  min-height: 30px;
+  padding: 3px 7px;
+}
+.mc-console-panel:not(.log-expanded) > .mc-toolbar .mc-action-target,
+.mc-console-panel.log-expanded:not(.controls-collapsed) > .mc-toolbar .mc-action-target {
+  justify-content: flex-start;
+  text-align: left;
+}
+@media (max-width: 640px) {
+  .mc-bot-picker { grid-template-columns: minmax(0, 1fr); }
+  .mc-bot-picker > .mc-bot-select-label { grid-column: 1; grid-row: 2; margin-bottom: -5px; }
+  .mc-bot-picker > .mc-bot-select { grid-column: 1; grid-row: 3; }
+  .mc-bot-picker > .mc-bot-selection {
+    grid-column: 1;
+    grid-row: 4;
+    height: auto;
+    min-height: 46px;
+    margin: 0;
+    padding: 8px;
+  }
+}
+
+/* A compact author-support card fills the open space below the console. */
+.mc-workspace-left {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 12px;
+  min-width: 0;
+}
+.mc-workspace-left > .mc-console-panel { order: 1; flex: 0 0 auto; }
+.mc-workspace-left > .mc-support-panel {
+  order: 2;
+  flex: 1 0 290px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 30px);
+  min-width: 0;
+  min-height: 290px;
+  padding: clamp(16px, 2.2vw, 28px);
+  overflow: hidden;
+  border-color: #715c89 #362941 #362941 #715c89;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(136, 91, 175, .16), transparent 48%),
+    linear-gradient(145deg, rgba(42, 32, 57, .97), rgba(29, 22, 41, .98));
+}
+.mc-support-copy { min-width: 0; max-width: 620px; }
+.mc-support-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c9abd9;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: .45px;
+}
+.mc-support-eyebrow .px-icon { width: 16px; height: 16px; }
+.mc-support-copy h2 {
+  margin: 10px 0 7px;
+  color: #e4d1a2;
+  font-family: var(--font-pixel);
+  font-size: clamp(15px, 1.25vw, 20px);
+  letter-spacing: .35px;
+}
+.mc-support-message {
+  max-width: 54ch;
+  margin: 0 0 16px;
+  color: #c3b5d0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mc-support-account {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 560px;
+}
+.mc-support-account > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid rgba(134, 108, 166, .52);
+  background: rgba(17, 13, 25, .52);
+}
+.mc-support-account span { color: #a99ab9; font-size: 10px; letter-spacing: .25px; }
+.mc-support-account strong { color: #e0d3ed; font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+.mc-support-number { grid-column: 1 / -1; }
+.mc-support-number strong { color: #f0dca6; font-size: 18px; letter-spacing: 1.2px; }
+.mc-support-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: clamp(158px, 18vw, 224px);
+  margin: 0;
+  padding: 7px;
+  border: 2px solid #9275ad;
+  background: #f8f8ff;
+  box-shadow: 0 0 18px rgba(180, 140, 220, .16), 3px 3px 0 rgba(9, 6, 14, .5);
+}
+.mc-support-qr { display: block; width: 100%; height: auto; }
+.mc-support-qr-wrap figcaption {
+  color: #49365d;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1.35;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .mc-workspace-left { width: 100%; }
+  .mc-workspace-left > .mc-support-panel {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 15px;
+    min-height: 0;
+    padding: 14px;
+  }
+  .mc-support-copy { max-width: none; }
+  .mc-support-account { max-width: none; }
+  .mc-support-qr-wrap { justify-self: center; width: min(56vw, 210px); }
+}

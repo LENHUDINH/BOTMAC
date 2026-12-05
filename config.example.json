@@ -1,0 +1,36 @@
+{
+  "server": {
+    "host": "your.minecraft.server",
+    "port": 25565,
+    "version": "26.3"
+  },
+  "settings": {
+    "delayBetweenBotsMs": 4000,
+    "autoReconnect": true,
+    "reconnectDelayMs": 5000,
+    "viewDistance": "tiny",
+    "positionCheckIntervalMs": 30000,
+    "farmDriftDistance": 6,
+    "farmDriftConfirmSamples": 2
+  },
+  "bots": [
+    {
+      "id": "bot_1",
+      "enabled": true,
+      "username": "MinecraftUsername",
+      "auth": "offline",
+      "loginCommand": "",
+      "autoSelectRpg": true,
+      "homeCommand": "/home",
+      "sitCommand": "/sit",
+      "holdHotbarSlot": 5,
+      "skillCycleSeconds": 5,
+      "delayAfterSpawnMs": 2000,
+      "delayAfterLoginMs": 2500,
+      "delayAfterHomeMs": 3500,
+      "autoStorageTransfer": false,
+      "storageTransferThresholdPercent": 95,
+      "storageTransferCommandTemplate": "/kho chuyen {loai_mob} {so_luong}"
+    }
+  ]
+}

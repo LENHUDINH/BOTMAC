@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bfe4f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <title>Đăng nhập • Mr.Dinh and the bots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="mc-login-body">
+  <main class="mc-login-shell">
+    <section class="mc-panel mc-login-card">
+      <div class="mc-login-brand">
+        <div class="mc-dirt-icon" title="Mr.Dinh and the bots Core" aria-hidden="true"></div>
+        <div>
+          <h1 class="mc-title">
+            <span class="px-icon px-sword" aria-hidden="true"></span>
+            Mr.Dinh and the bots
+            <span class="px-icon px-sword" aria-hidden="true"></span>
+          </h1>
+          <p class="mc-sub">Hệ Thống Treo Farm Tự Động • Tác Giả: <span class="text-gold author-signature">Lê Như Đỉnh</span> <span class="px-icon px-crown" aria-hidden="true"></span></p>
+        </div>
+      </div>
+
+      <div class="mc-login-divider" aria-hidden="true"></div>
+
+      <p class="mc-login-hint">
+        <span class="px-icon px-key" aria-hidden="true"></span>
+        Đăng nhập để xem nhật ký và điều khiển bot.
+      </p>
+
+      <form id="login-form" class="mc-login-form" autocomplete="on">
+        <label for="password" class="mc-login-label">
+          <span class="px-icon px-shield" aria-hidden="true"></span>
+          Mật khẩu dashboard
+        </label>
+        <div class="mc-login-input-row">
+          <input id="password" class="mc-input" type="password" autocomplete="current-password" required autofocus placeholder="Nhập mật khẩu…">
+          <button type="button" id="btn-toggle-password" class="mc-btn mc-btn-sm mc-btn-blue mc-btn-pw-eye" title="Hiện mật khẩu" aria-label="Hiện mật khẩu">
+            <span class="eye-icon px-icon px-eye" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button type="submit" class="mc-btn mc-btn-green mc-login-submit">
+          <span class="btn-icon px-icon px-play" aria-hidden="true"></span>
+          <span>ĐĂNG NHẬP</span>
+        </button>
+        <p id="error" class="mc-login-error" role="alert"></p>
+      </form>
+    </section>
+
+    <footer class="mc-login-footer">
+      <span class="px-icon px-pickaxe" aria-hidden="true"></span>
+      Mr.Dinh and the bots
+    </footer>
+  </main>
+
+  <script>
+    const passwordInput = document.getElementById('password');
+    const toggleButton = document.getElementById('btn-toggle-password');
+    const eyeIcon = toggleButton.querySelector('.eye-icon');
+
+    toggleButton.addEventListener('click', () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      toggleButton.classList.toggle('active', show);
+      toggleButton.title = show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu';
+      toggleButton.setAttribute('aria-label', toggleButton.title);
+      eyeIcon.className = `eye-icon px-icon ${show ? 'px-eye-off' : 'px-eye'}`;
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const error = document.getElementById('error');
+      error.textContent = '';
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: passwordInput.value })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Đăng nhập thất bại.');
+        location.replace('/');
+      } catch (err) {
+        error.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

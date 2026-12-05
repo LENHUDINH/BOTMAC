@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#bfe4f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <title>Mr.Dinh and the bots - Minecraft Pixel Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="ui-system.css?v=32">
+</head>
+<body>
+  <div class="mc-container">
+    <!-- Top Header -->
+    <header class="mc-header mc-panel">
+      <div class="mc-brand">
+        <div class="mc-dirt-icon" title="Mr.Dinh and the bots Core" aria-hidden="true"></div>
+        <div>
+          <h1 class="mc-title"><span class="px-icon px-sword" aria-hidden="true"></span> Mr.Dinh and the bots <span class="px-icon px-sword" aria-hidden="true"></span></h1>
+          <p class="mc-sub">Hệ Thống Treo Farm Tự Động • Tác Giả: <span class="text-gold author-signature">Lê Như Đỉnh</span> <span class="px-icon px-crown" aria-hidden="true"></span></p>
+        </div>
+      </div>
+      <div class="mc-header-actions">
+        <button id="btn-start-all" class="mc-btn mc-btn-green" title="Bật kết nối cho tất cả tài khoản" disabled>
+          <span class="btn-icon px-icon px-play" aria-hidden="true"></span><span class="action-label">CHẠY TẤT CẢ</span>
+        </button>
+        <button id="btn-restart-all" class="mc-btn mc-btn-yellow" title="Khởi động lại toàn bộ bot" disabled>
+          <span class="btn-icon px-icon px-restart" aria-hidden="true"></span><span class="action-label">KHỞI ĐỘNG LẠI</span>
+        </button>
+        <button id="btn-stop-all" class="mc-btn mc-btn-red" title="Dừng toàn bộ bot" disabled>
+          <span class="btn-icon px-icon px-stop" aria-hidden="true"></span><span class="action-label">DỪNG TẤT CẢ</span>
+        </button>
+        <button id="btn-open-add-bot" class="mc-btn mc-btn-diamond" title="Thêm bot và bắt đầu kết nối">
+          <span class="btn-icon px-icon px-plus" aria-hidden="true"></span><span class="action-label">THÊM BOT</span>
+        </button>
+        <button id="btn-logout" class="mc-btn" title="Đăng xuất khỏi dashboard" hidden>ĐĂNG XUẤT</button>
+        <div class="mc-live-status" id="dashboard-connection" role="status" aria-live="polite"><span class="mc-live-dot"></span><span id="dashboard-connection-label">Đang kết nối</span></div>
+      </div>
+    </header>
+
+    <!-- Bot picker and explicit context for bot-scoped data/actions -->
+    <section class="mc-bot-picker mc-panel" aria-labelledby="bot-picker-title">
+      <div class="mc-bot-picker-heading">
+        <div>
+          <h2 id="bot-picker-title"><span class="px-icon px-target" aria-hidden="true"></span> CHỌN BOT ĐỂ XEM CHI TIẾT</h2>
+          <p>Chọn một bot để xem riêng trạng thái, cấu hình và nhật ký của bot đó.</p>
+        </div>
+        <label class="mc-bot-count" for="bot-selector">ĐANG QUẢN LÝ <strong id="total-bots-count">0</strong> BOT</label>
+      </div>
+      <label class="mc-bot-select-label" for="bot-selector">Bot đang xem</label>
+      <select id="bot-selector" class="mc-bot-select" aria-describedby="bot-selection-scope">
+        <option value="all">Tất cả bot</option>
+      </select>
+      <div class="mc-bot-selection" role="group" aria-label="Bot đang chọn">
+        <span class="mc-bot-selection-icon" aria-hidden="true"><span class="px-icon px-bot"></span></span>
+        <div class="mc-bot-selection-copy">
+          <strong id="selected-bot-name">Tất cả bot</strong>
+          <span id="selected-bot-status" role="status" aria-live="polite">Đang tải trạng thái…</span>
+        </div>
+        <span class="mc-bot-scope" id="bot-selection-scope">Tổng quan — lệnh áp dụng cho tất cả bot</span>
+        <button type="button" class="mc-btn mc-btn-red mc-btn-sm" id="btn-delete-selected" onclick="handleDeleteSelectedBot()" hidden disabled title="Xóa bot đang chọn">
+          <span class="btn-icon px-icon px-trash" aria-hidden="true"></span><span>Xóa bot này</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="mc-storage-transfer-panel mc-panel" aria-labelledby="storage-transfer-title">
+      <div class="mc-storage-transfer-heading">
+        <div>
+          <h2 id="storage-transfer-title"><span class="px-icon px-chest" aria-hidden="true"></span> TỰ CHUYỂN KHO KHI ĐẦY</h2>
+          <p id="storage-transfer-target">Chọn bot, cài lệnh và bật công tắc để tự gửi khi kho gần đầy.</p>
+        </div>
+        <label class="mc-transfer-switch" for="storage-transfer-enabled">
+          <input type="checkbox" id="storage-transfer-enabled">
+          <span id="storage-transfer-toggle-label">TỰ CHUYỂN: TẮT</span>
+        </label>
+      </div>
+      <div class="mc-storage-transfer-controls">
+        <div class="mc-form-group mc-transfer-command-group">
+          <label for="storage-transfer-command"><span class="px-icon px-scroll" aria-hidden="true"></span> LỆNH BOT SẼ GỬI KHI ĐẠT NGƯỠNG</label>
+          <input type="text" id="storage-transfer-command" class="mc-input mc-transfer-command-input" maxlength="240" value="/kho chuyen {loai_mob} {so_luong}" autocomplete="off" placeholder="Nhập lệnh /kho chuyen ..." aria-describedby="storage-transfer-save-status">
+        </div>
+        <div class="mc-form-group mc-transfer-threshold-group">
+          <label for="storage-transfer-threshold"><span class="px-icon px-chest" aria-hidden="true"></span> NGƯỠNG KHO (%)</label>
+          <div class="mc-transfer-threshold-input-wrap">
+            <input type="number" id="storage-transfer-threshold" class="mc-input" min="1" max="100" step="1" value="95" aria-describedby="storage-transfer-save-status">
+            <span>%</span>
+          </div>
+        </div>
+        <button type="button" class="mc-btn mc-btn-green mc-transfer-save" id="btn-save-storage-transfer">
+          <span class="btn-icon px-icon px-save" aria-hidden="true"></span><span id="storage-transfer-save-label">LƯU LỆNH</span>
+        </button>
+      </div>
+      <div class="mc-storage-transfer-help" id="storage-transfer-save-status" role="status" aria-live="polite">
+        Mặc định 95% (ví dụ 1900/2000). Dùng {loai_mob} cho mã vật phẩm, {so_luong} cho số lượng. Cài đặt riêng theo bot.
+      </div>
+    </section>
+
+    <!-- Minecraft Stats HUD (Hearts, Hunger, Coords, Hotbar) -->
+    <section class="mc-hud-grid">
+      <div class="mc-hud-card mc-panel">
+        <div class="mc-hud-header">
+          <span class="mc-hud-icon"><span class="px-icon px-globe" aria-hidden="true"></span></span>
+          <span class="mc-hud-label">MÁY CHỦ</span>
+        </div>
+        <div class="mc-hud-value text-gold" id="stat-server">khyxlab.top</div>
+        <div class="mc-hud-sub" id="stat-version">Phiên bản máy chủ: 26.3</div>
+      </div>
+
+      <div class="mc-hud-card mc-panel">
+        <div class="mc-hud-header">
+          <span class="mc-hud-icon"><span class="px-icon px-shield" aria-hidden="true"></span></span>
+          <span class="mc-hud-label">BOT ĐANG QUAN SÁT</span>
+        </div>
+        <div class="mc-hud-value text-emerald" id="stat-bot">Tất cả Bot</div>
+        <div class="mc-hud-sub" id="stat-status">Trạng thái: Đa tài khoản</div>
+      </div>
+
+      <div class="mc-hud-card mc-panel">
+        <div class="mc-hud-header">
+          <span class="mc-hud-icon"><span class="px-icon px-apple" aria-hidden="true"></span></span>
+          <span class="mc-hud-label">MÁU & ĐÓI</span>
+        </div>
+        <div class="mc-hud-value text-red" id="stat-health">20 / 20</div>
+        <div class="mc-hud-sub text-gold" id="stat-food">20 / 20</div>
+      </div>
+
+      <div class="mc-hud-card mc-panel">
+        <div class="mc-hud-header">
+          <span class="mc-hud-icon"><span class="px-icon px-target" aria-hidden="true"></span></span>
+          <span class="mc-hud-label">TỌA ĐỘ VỊ TRÍ (XYZ)</span>
+        </div>
+        <div class="mc-hud-value text-aqua" id="stat-coords">X: --, Y: --, Z: --</div>
+        <div class="mc-hud-sub text-purple" id="stat-ping">Độ trễ: 0 ms</div>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="mc-workspace">
+      <div class="mc-workspace-left">
+      <!-- Left: Console Log Screen (Enchanted Book / Journal Style) -->
+      <section class="mc-panel mc-console-panel">
+        <div class="mc-panel-header">
+          <div class="mc-panel-title journal-title-wrap">
+            <span class="mc-enchanted-book" title="Sách Nhật Ký Phù Phép"><span class="px-icon px-book" aria-hidden="true"></span></span>
+            <div>
+            <div class="mc-panel-main-title">NHẬT KÝ HOẠT ĐỘNG</div>
+              <div class="mc-panel-sub-title">Đang xem: <span id="log-target-label" class="text-gold">Tất cả Bot</span></div>
+            </div>
+          </div>
+          <div class="mc-console-tools">
+            <label class="mc-log-search" for="log-search">
+              <span class="px-icon px-search" aria-hidden="true"></span>
+              <input type="search" id="log-search" class="mc-input" placeholder="Tìm tên, cấp độ, vật phẩm…" aria-label="Tìm trong nhật ký">
+            </label>
+            <span class="mc-log-count" id="log-count" aria-live="polite">0 dòng</span>
+            <label class="mc-checkbox-label">
+              <input type="checkbox" id="chk-autoscroll" checked> Tự cuộn
+            </label>
+            <button id="btn-expand-logs" class="mc-btn mc-btn-sm mc-btn-item mc-btn-log-expand" type="button" aria-pressed="false" title="Phóng to nhật ký">
+              <span class="btn-icon px-icon px-expand" aria-hidden="true"></span><span id="expand-log-label">Phóng to</span>
+            </button>
+            <button id="btn-download-logs" class="mc-btn mc-btn-sm mc-btn-blue" onclick="downloadCurrentLogs()" title="Tải nhật ký đang xem về dạng tệp văn bản">
+              <span class="btn-icon px-icon px-download" aria-hidden="true"></span> Xuất File
+            </button>
+            <button id="btn-clear-logs" class="mc-btn mc-btn-sm mc-btn-log-clear" title="Dọn phần nhật ký đang hiển thị trên màn hình này">
+              <span class="btn-icon px-icon px-clear" aria-hidden="true"></span> Dọn màn hình
+            </button>
+          </div>
+        </div>
+
+        <!-- Terminal Window with Minecraft Chat Look -->
+        <div class="mc-console" id="console-output">
+          <!-- Logs appear here with full Minecraft color codes -->
+        </div>
+
+        <!-- Hotbar / Quick Action Toolbar with Item Icons -->
+        <div class="mc-toolbar" aria-label="Thao tác nhanh cho bot đang chọn">
+          <button id="btn-open-chest-check" type="button" class="mc-btn mc-btn-sm mc-toolbar-title" aria-controls="chest-check-settings">
+            <span class="btn-icon px-icon px-chest" aria-hidden="true"></span> Quay rương
+          </button>
+          <span class="mc-action-target" id="quick-action-target">Đối tượng: tất cả bot</span>
+          <div class="mc-hotbar-items" role="group" aria-label="Các thao tác farm và vật phẩm">
+            <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-emerald" onclick="sendSelectedBotCommand('farm')" title="Chạy chuỗi vào RPG, về điểm farm và ngồi treo">
+              <span class="item-icon px-icon px-farm" aria-hidden="true"></span> Chạy chuỗi farm
+            </button>
+            <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-sword" onclick="sendSelectedBotCommand('rpg')" title="Gửi lệnh vào cụm farm đã cấu hình">
+              <span class="item-icon px-icon px-rpg" aria-hidden="true"></span> Vào cụm RPG
+            </button>
+            <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-compass" id="btn-slot-selected" onclick="sendSelectedBotCommand('slot5')" title="Chọn ô vật phẩm đã cấu hình">
+              <span class="item-icon px-icon px-target" aria-hidden="true"></span> Chọn ô treo
+            </button>
+            <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-home" onclick="sendSelectedBotCommand('home')" title="Gửi lệnh về điểm farm đã cấu hình">
+              <span class="item-icon px-icon px-home" aria-hidden="true"></span> Về điểm farm
+            </button>
+            <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-sit" onclick="sendSelectedBotCommand('sit')" title="Gửi lệnh bắt đầu farm và chọn ô hotbar đã cấu hình">
+              <span class="item-icon px-icon px-sit" aria-hidden="true"></span> Bắt đầu farm
+            </button>
+            <button class="mc-btn mc-btn-sm mc-btn-item" onclick="sendSelectedBotCommand('/bal')" title="Gửi lệnh /bal để kiểm tra số dư khi bot đang treo">
+              <span class="item-icon px-icon px-money-bag" aria-hidden="true"></span> /bal
+            </button>
+            <details class="mc-more-actions">
+              <summary>Thêm lệnh</summary>
+              <div class="mc-more-actions-list">
+                <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-skills" onclick="sendSelectedBotCommand('/skills')" title="Mở cây kỹ năng">Kỹ năng</button>
+                <button class="mc-btn mc-btn-sm mc-btn-item" onclick="sendSelectedBotCommand('/chest')" title="Mở hòm đồ">Mở rương</button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+          <div class="mc-skill-bar" role="group" aria-label="Chu kỳ dùng kỹ năng">
+            <span class="mc-skill-title"><span class="px-icon px-cycle" aria-hidden="true"></span> DÙNG KỸ NĂNG <small style="opacity:.75">(lưu riêng cho từng bot)</small></span>
+            <div class="mc-skill-slot mc-skill-slot-1">
+              <input type="checkbox" id="cfg-skill-1" class="mc-skill-check" checked aria-label="Dùng kỹ năng 1 trong chu kỳ" title="Tích để dùng kỹ năng 1 trong chu kỳ">
+              <button type="button" class="mc-btn mc-btn-sm mc-btn-item mc-btn-skill mc-btn-skill-1" aria-label="Dùng kỹ năng 1" onclick="sendSelectedBotCommand('skill1')" title="Chuyển tay phải sang ô kỹ năng 1">
+                1
+              </button>
+              <input type="number" id="cfg-skill-1-sec" class="mc-input mc-skill-sec" min="1" max="600" step="1" value="5" aria-label="Thời gian dùng kỹ năng 1 (giây)" title="Thời gian giữ ô kỹ năng 1 (giây)">
+            </div>
+            <div class="mc-skill-slot mc-skill-slot-2">
+              <input type="checkbox" id="cfg-skill-2" class="mc-skill-check" checked aria-label="Dùng kỹ năng 2 trong chu kỳ" title="Tích để dùng kỹ năng 2 trong chu kỳ">
+              <button type="button" class="mc-btn mc-btn-sm mc-btn-item mc-btn-skill mc-btn-skill-2" aria-label="Dùng kỹ năng 2" onclick="sendSelectedBotCommand('skill2')" title="Chuyển tay phải sang ô kỹ năng 2">
+                2
+              </button>
+              <input type="number" id="cfg-skill-2-sec" class="mc-input mc-skill-sec" min="1" max="600" step="1" value="5" aria-label="Thời gian dùng kỹ năng 2 (giây)" title="Thời gian giữ ô kỹ năng 2 (giây)">
+            </div>
+            <div class="mc-skill-slot mc-skill-slot-3">
+              <input type="checkbox" id="cfg-skill-3" class="mc-skill-check" checked aria-label="Dùng kỹ năng 3 trong chu kỳ" title="Tích để dùng kỹ năng 3 trong chu kỳ">
+              <button type="button" class="mc-btn mc-btn-sm mc-btn-item mc-btn-skill mc-btn-skill-3" aria-label="Dùng kỹ năng 3" onclick="sendSelectedBotCommand('skill3')" title="Chuyển tay phải sang ô kỹ năng 3">
+                3
+              </button>
+              <input type="number" id="cfg-skill-3-sec" class="mc-input mc-skill-sec" min="1" max="600" step="1" value="5" aria-label="Thời gian dùng kỹ năng 3 (giây)" title="Thời gian giữ ô kỹ năng 3 (giây)">
+            </div>
+            <div class="mc-skill-slot mc-skill-slot-4">
+              <input type="checkbox" id="cfg-skill-4" class="mc-skill-check" checked aria-label="Dùng kỹ năng 4 trong chu kỳ" title="Tích để dùng kỹ năng 4 trong chu kỳ">
+              <button type="button" class="mc-btn mc-btn-sm mc-btn-item mc-btn-skill mc-btn-skill-4" aria-label="Dùng kỹ năng 4" onclick="sendSelectedBotCommand('skill4')" title="Chuyển tay phải sang ô kỹ năng 4">
+                4
+              </button>
+              <input type="number" id="cfg-skill-4-sec" class="mc-input mc-skill-sec" min="1" max="600" step="1" value="5" aria-label="Thời gian dùng kỹ năng 4 (giây)" title="Thời gian giữ ô kỹ năng 4 (giây)">
+            </div>
+            <div class="mc-skill-cycle">
+              <button id="btn-skill-cycle" class="mc-btn mc-btn-sm mc-btn-skill-toggle" onclick="toggleSkillCycle()" title="Bật/tắt chu kỳ tự động dùng các kỹ năng đã tích theo thời gian riêng của từng ô">
+                <span class="btn-icon px-icon px-cycle" aria-hidden="true"></span><span id="skill-cycle-label">BẬT CHU KỲ</span>
+              </button>
+              <button id="btn-save-skill" class="mc-btn mc-btn-sm mc-btn-skill-save" onclick="saveSkillSettings()" title="Lưu các ô kỹ năng và số giây đang tích riêng cho bot đang chọn; dùng lại ngay cả khi bot kết nối lại">
+                <span class="btn-icon px-icon px-save" aria-hidden="true"></span><span id="save-skill-label">LƯU KỸ NĂNG</span>
+              </button>
+              <button id="btn-toggle-expanded-controls" class="mc-btn mc-btn-sm mc-btn-item mc-log-controls-toggle" type="button" onclick="toggleExpandedControls()" aria-expanded="true" aria-label="Ẩn các nút phía dưới" title="Ẩn các nút phía dưới">
+                <span id="expanded-controls-label">Ẩn nút</span>
+              </button>
+              <span id="skill-save-status" class="mc-skill-save-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+        <!-- Chat Input Bar -->
+        <form id="chat-form" class="mc-chat-bar" onsubmit="handleSendChat(event)">
+          <div class="mc-chat-prefix" aria-hidden="true"><span class="px-icon px-chat"></span>&gt;</div>
+          <input type="text" id="chat-input" class="mc-input" aria-label="Tin nhắn hoặc lệnh gửi vào game" placeholder="Nhập tin nhắn hoặc /lệnh. Chế độ Tất cả sẽ gửi tới mọi bot đang online." autocomplete="off">
+          <button type="submit" class="mc-btn mc-btn-green">
+            <span class="btn-icon px-icon px-send" aria-hidden="true"></span> GỬI LỆNH
+          </button>
+        </form>
+      </section>
+
+      <section class="mc-panel mc-support-panel" aria-labelledby="support-author-title">
+        <div class="mc-support-copy">
+          <div class="mc-support-eyebrow"><span class="px-icon px-heart" aria-hidden="true"></span> LỜI CẢM ƠN</div>
+          <h2 id="support-author-title">ỦNG HỘ TÁC GIẢ</h2>
+          <p class="mc-support-message">Nếu bạn thấy ứng dụng hữu ích, hãy ủng hộ mình mua mì tôm ăn nhé. Cảm ơn bạn nhiều, mình iuuu &lt;3</p>
+          <div class="mc-support-account" aria-label="Thông tin tài khoản nhận ủng hộ">
+            <div class="mc-support-bank"><span>Ngân hàng</span><strong>MB BANK</strong></div>
+            <div class="mc-support-holder"><span>Chủ tài khoản</span><strong>LE NHU DINH</strong></div>
+            <div class="mc-support-number"><span>Số tài khoản</span><strong>0356933096</strong></div>
+          </div>
+        </div>
+        <figure class="mc-support-qr-wrap">
+          <img class="mc-support-qr" src="/assets/donation/support-mb-vietqr.svg" alt="Mã VietQR MB Bank của LE NHU DINH, số tài khoản 0356933096" width="540" height="640" loading="eager">
+          <figcaption>Quét mã VietQR để ủng hộ</figcaption>
+        </figure>
+      </section>
+      </div>
+
+      <!-- Right: Settings Form in Minecraft GUI Frame -->
+      <section class="mc-panel mc-settings-panel">
+        <div class="mc-panel-header">
+          <div class="mc-panel-title">
+            <span class="mc-item-icon px-icon px-gear" aria-hidden="true"></span>
+              <span>CẤU HÌNH BOT</span>
+          </div>
+        </div>
+
+        <details class="mc-chest-check" id="chest-check-settings">
+          <summary class="mc-section-header"><span class="px-icon px-chest" aria-hidden="true"></span> KIỂM TRA QUAY RƯƠNG</summary>
+          <form id="chest-check-form" class="mc-form">
+            <p id="chest-check-target" class="mc-panel-sub-title">Chọn một bot để kiểm tra.</p>
+            <p class="mc-panel-sub-title">Chỉ kiểm tra tọa độ, menu ATM, menu rương và sức chứa dự kiến cho chìa khóa.</p>
+            <fieldset id="chest-check-fields" class="mc-chest-check-fields" disabled>
+              <div class="mc-form-group">
+                <label for="cfg-chest-check-home">Lệnh đến khu rương (tùy chọn)</label>
+                <input type="text" id="cfg-chest-check-home" name="homeCommand" class="mc-input" placeholder="/home quaykey" maxlength="256" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="mc-form-row">
+                <div class="mc-form-group flex-1">
+                  <label for="cfg-chest-check-suker">Tọa độ NPC Suker</label>
+                  <input type="text" id="cfg-chest-check-suker" name="sukerPosition" class="mc-input" maxlength="80" placeholder="-12 64 27" autocomplete="off" spellcheck="false" aria-describedby="chest-check-coords-help">
+                </div>
+                <div class="mc-form-group flex-1">
+                  <label for="cfg-chest-check-chest">Tọa độ rương</label>
+                  <input type="text" id="cfg-chest-check-chest" name="chestPosition" class="mc-input" maxlength="80" placeholder="-10 64 26" autocomplete="off" spellcheck="false" aria-describedby="chest-check-coords-help">
+                </div>
+              </div>
+              <small id="chest-check-coords-help" class="mc-panel-sub-title">Dùng tọa độ khối trong F3. Nhập ba số nguyên X Y Z, cách nhau bằng khoảng trắng.</small>
+              <button id="btn-save-chest-check" type="submit" class="mc-btn mc-btn-sm mc-btn-green">
+                <span class="btn-icon px-icon px-save" aria-hidden="true"></span> Lưu cài đặt
+              </button>
+            </fieldset>
+            <p id="chest-check-save-status" class="mc-panel-sub-title" role="status" hidden></p>
+            <div class="mc-chest-check-actions">
+              <button id="btn-start-chest-check" type="button" class="mc-btn mc-btn-sm mc-btn-green" disabled>
+                <span class="btn-icon px-icon px-play" aria-hidden="true"></span> Chạy kiểm tra
+              </button>
+              <button id="btn-stop-chest-check" type="button" class="mc-btn mc-btn-sm mc-btn-red" disabled>
+                <span class="btn-icon px-icon px-stop" aria-hidden="true"></span> Dừng kiểm tra
+              </button>
+            </div>
+            <p id="chest-check-status" class="mc-panel-sub-title" role="status">Chưa kiểm tra.</p>
+          </form>
+        </details>
+
+        <form id="settings-form" class="mc-form" onsubmit="handleSaveSettings(event)">
+          <div class="mc-section-header">
+            <span class="px-icon px-globe" aria-hidden="true"></span> MÁY CHỦ CHUNG
+          </div>
+          <div class="mc-form-row">
+            <div class="mc-form-group flex-2">
+              <label for="cfg-host">Địa chỉ IP:</label>
+              <input type="text" id="cfg-host" class="mc-input" required value="khyxlab.top">
+            </div>
+            <div class="mc-form-group flex-1">
+              <label for="cfg-port">Port:</label>
+              <input type="number" id="cfg-port" class="mc-input" required value="25565">
+            </div>
+          </div>
+
+          <div class="mc-form-group">
+            <label for="cfg-client-version">Phiên bản Minecraft của bot</label>
+            <select id="cfg-client-version" class="mc-input" aria-describedby="cfg-client-version-help">
+              <option value="">Mặc định</option>
+            </select>
+            <small id="cfg-client-version-help" class="mc-panel-sub-title">Áp dụng cho tất cả bot. Chọn phiên bản mà máy chủ chấp nhận.</small>
+          </div>
+
+          <div class="mc-section-header">
+            <span class="px-icon px-bot" aria-hidden="true"></span> TÀI KHOẢN ĐANG CHỌN
+          </div>
+          <div class="mc-form-row">
+            <div class="mc-form-group flex-2">
+              <label for="cfg-username">Tên nhân vật (In-game):</label>
+              <input type="text" id="cfg-username" class="mc-input" required placeholder="Dinhln">
+            </div>
+            <div class="mc-form-group flex-1">
+              <label for="cfg-auth">Loại Auth:</label>
+              <select id="cfg-auth" class="mc-input">
+                <option value="offline">Offline / Crack</option>
+                <option value="microsoft">Microsoft</option>
+              </select>
+            </div>
+          </div>
+
+          <details class="mc-farm-settings" id="farm-settings">
+            <summary class="mc-section-header"><span class="px-icon px-farm" aria-hidden="true"></span> THAO TÁC FARM</summary>
+            <div class="mc-farm-settings-fields">
+              <div class="mc-form-group">
+                <label for="cfg-login">1. Lệnh đăng nhập</label>
+                <div class="mc-password-wrap">
+                  <input type="password" id="cfg-login" class="mc-input mc-input-pw" placeholder="Nhập lệnh đăng nhập nếu máy chủ yêu cầu" autocomplete="off">
+                  <button type="button" class="mc-btn-pw-eye" onclick="togglePasswordVisibility('cfg-login', this)" title="Ẩn/Hiện mật khẩu">
+                    <span class="eye-icon"><span class="px-icon px-eye" aria-hidden="true"></span></span>
+                  </button>
+                </div>
+                <button type="button" id="btn-view-saved-login" class="mc-btn mc-btn-sm mc-btn-blue credential-view-btn">Xem lệnh đăng nhập đã lưu</button>
+                <small id="credential-hint" class="mc-panel-sub-title">Chọn một bot để chỉnh lệnh đăng nhập.</small>
+              </div>
+
+              <div class="mc-form-group">
+                <label for="cfg-farm-server-command">2. Lệnh vào cụm farm</label>
+                <input type="text" id="cfg-farm-server-command" class="mc-input" value="/server khyxrpg" maxlength="256" autocomplete="off" spellcheck="false" aria-describedby="farm-server-command-help">
+                <small id="farm-server-command-help" class="mc-panel-sub-title">Để trống nếu bot vào thẳng máy chủ farm.</small>
+              </div>
+
+              <div class="mc-form-group">
+                <label for="cfg-home">3. Lệnh về điểm farm</label>
+                <input type="text" id="cfg-home" class="mc-input" value="/home" maxlength="256" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="mc-form-group">
+                <label for="cfg-sit">4. Lệnh bắt đầu farm</label>
+                <input type="text" id="cfg-sit" class="mc-input" value="/sit" maxlength="256" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="mc-form-group">
+                <label for="cfg-slot"><span class="px-icon px-target" aria-hidden="true"></span> Ô hotbar dùng khi farm (1–9)</label>
+                <input type="number" id="cfg-slot" class="mc-input" value="5" min="1" max="9">
+              </div>
+            </div>
+          </details>
+
+          <div class="mc-section-header"><span class="px-icon px-heart" aria-hidden="true"></span> TỰ PHỤC HỒI FARM &amp; PHÁT HIỆN HUB</div>
+          <label class="mc-recovery-toggle" for="cfg-auto-farm-recovery">
+            <input type="checkbox" id="cfg-auto-farm-recovery" checked>
+            <span><strong>Tự vào lại RPG khi bot bị lệch hoặc rơi về Hub</strong><small>Bot kiểm tra vị trí, bảng điểm và tin nhắn máy chủ; phát hiện Hub sẽ chạy lại các bước farm đã cấu hình.</small></span>
+          </label>
+          <div class="mc-form-row mc-recovery-options">
+            <div class="mc-form-group flex-1">
+              <label for="cfg-position-check-interval"><span class="px-icon px-hourglass" aria-hidden="true"></span> Chu kỳ kiểm tra (giây):</label>
+              <input type="number" id="cfg-position-check-interval" class="mc-input" min="5" max="300" step="1" value="10" required>
+            </div>
+            <div class="mc-form-group flex-1">
+              <label for="cfg-farm-drift-distance"><span class="px-icon px-expand" aria-hidden="true"></span> Lệch tối đa (block):</label>
+              <input type="number" id="cfg-farm-drift-distance" class="mc-input" min="2" max="64" step="0.5" value="6" required>
+            </div>
+          </div>
+          <div class="mc-form-group">
+            <label for="cfg-hub-keywords"><span class="px-icon px-search" aria-hidden="true"></span> Từ khóa nhận diện Hub/Lobby:</label>
+            <input type="text" id="cfg-hub-keywords" class="mc-input" placeholder="hub, lobby, sảnh" value="hub, lobby, sảnh">
+            <small class="mc-panel-sub-title">Phân cách bằng dấu phẩy. Dùng khi máy chủ có thông báo hoặc bảng điểm ghi tên Hub/Lobby.</small>
+          </div>
+
+          <div class="mc-section-header"><span class="px-icon px-shield" aria-hidden="true"></span> BẢO VỆ BOT KHI BỊ TẤN CÔNG</div>
+          <div class="mc-form-group">
+            <label for="cfg-same-player-kill-limit"><span class="px-icon px-sword" aria-hidden="true"></span> Ngưỡng bị hạ gục bởi cùng một người chơi:</label>
+            <input type="number" id="cfg-same-player-kill-limit" class="mc-input" min="1" max="3" step="1" value="3" required>
+            <small class="mc-panel-sub-title">Bot sẽ tự dừng riêng ngay khi chạm ngưỡng này (mặc định: lần thứ 3).</small>
+          </div>
+
+          <div class="mc-form-buttons">
+            <button type="submit" class="mc-btn mc-btn-green flex-1">
+              <span class="btn-icon px-icon px-save" aria-hidden="true"></span> LƯU CẤU HÌNH BOT
+            </button>
+          </div>
+          <div id="save-status" class="mc-save-status"></div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Footer with Author Signature -->
+    <footer class="mc-footer mc-panel">
+      <div class="mc-footer-left"><span class="px-icon px-pickaxe" aria-hidden="true"></span> Mr.Dinh and the bots</div>
+      <div class="mc-footer-right"><span class="author-signature">© Tác giả: Lê Như Đỉnh <span class="px-icon px-crown" aria-hidden="true"></span></span> · Phiên bản giao diện 1.0</div>
+    </footer>
+  </div>
+
+  <!-- Modal Thêm Bot Mới (Minecraft GUI Window Style) -->
+  <div id="add-bot-modal" class="mc-modal-backdrop hidden">
+    <div class="mc-modal-box mc-panel" role="dialog" aria-modal="true" aria-labelledby="add-bot-title">
+      <div class="mc-modal-header">
+        <div>
+          <h3 class="mc-modal-title" id="add-bot-title">THÊM TÀI KHOẢN BOT</h3>
+          <p class="mc-modal-author">Mr.Dinh and the bots • Tác giả: <span class="text-gold">Lê Như Đỉnh</span></p>
+        </div>
+        <button class="mc-btn-close" type="button" aria-label="Đóng cửa sổ" onclick="closeAddBotModal()"><span class="px-icon px-close" aria-hidden="true"></span></button>
+      </div>
+      <form id="add-bot-form" class="mc-form" onsubmit="handleAddBot(event)">
+        <div class="mc-form-group">
+          <label><span class="px-icon px-bot" aria-hidden="true"></span> Tên nhân vật (In-game Name):</label>
+          <input type="text" id="new-username" class="mc-input" required placeholder="Dinhln_Farm2">
+        </div>
+        <div class="mc-form-group">
+          <label><span class="px-icon px-key" aria-hidden="true"></span> Lệnh /login mật khẩu:</label>
+          <div class="mc-password-wrap">
+            <input type="password" id="new-login" class="mc-input mc-input-pw" placeholder="Nhập lệnh /login của bot" autocomplete="off">
+            <button type="button" class="mc-btn-pw-eye" onclick="togglePasswordVisibility('new-login', this)" title="Ẩn/Hiện mật khẩu">
+              <span class="eye-icon"><span class="px-icon px-eye" aria-hidden="true"></span></span>
+            </button>
+          </div>
+        </div>
+        <div class="mc-form-row">
+          <div class="mc-form-group flex-1">
+            <label><span class="px-icon px-home" aria-hidden="true"></span> Lệnh về Farm:</label>
+            <input type="text" id="new-home" class="mc-input" value="/home">
+          </div>
+          <div class="mc-form-group flex-1">
+            <label><span class="px-icon px-sit" aria-hidden="true"></span> Lệnh ngồi:</label>
+            <input type="text" id="new-sit" class="mc-input" value="/sit">
+          </div>
+        </div>
+        <div id="add-bot-status" class="mc-save-status" role="status" aria-live="polite"></div>
+        <div class="mc-form-buttons" style="margin-top: 18px;">
+          <button type="submit" class="mc-btn mc-btn-green flex-1">
+            <span class="btn-icon px-icon px-bolt" aria-hidden="true"></span> THÊM & CHẠY NGAY
+          </button>
+          <button type="button" class="mc-btn mc-btn-red" onclick="closeAddBotModal()">HỦY</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js?v=22"></script>
+</body>
+</html>

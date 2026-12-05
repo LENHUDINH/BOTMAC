@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <!-- Small four-point stars, scattered unevenly with varied size and brightness. -->
+  <g transform="translate(48 49) scale(.58)" opacity=".72">
+    <path fill="#38264f" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" transform="translate(1 1)"/>
+    <path fill="#d7b8f2" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    <path fill="#f1d8a4" d="M12 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  </g>
+  <g transform="translate(91 111) scale(.24)" opacity=".72">
+    <path fill="#74588f" opacity=".74" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+  <g transform="translate(181 65) scale(.34)" opacity=".68">
+    <path fill="#9b80b5" opacity=".7" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+  <g transform="translate(236 184) scale(.46)" opacity=".64">
+    <path fill="#74588f" opacity=".78" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    <path fill="#d7b8f2" opacity=".68" d="M12 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  </g>
+  <g transform="translate(304 104) scale(.22)" opacity=".64">
+    <path fill="#d7b8f2" opacity=".72" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+  <g transform="translate(384 136) scale(.37)" opacity=".64">
+    <path fill="#38264f" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" transform="translate(1 1)"/>
+    <path fill="#9f78c8" opacity=".78" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+  <g transform="translate(454 249) scale(.25)" opacity=".62">
+    <path fill="#74588f" opacity=".76" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+  <g transform="translate(330 330) scale(.55)" opacity=".64">
+    <path fill="#d7b8f2" opacity=".68" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    <path fill="#7dd0c4" opacity=".74" d="M12 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  </g>
+  <g transform="translate(142 350) scale(.32)" opacity=".62">
+    <path fill="#9b80b5" opacity=".72" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+  <g transform="translate(44 452) scale(.2)" opacity=".58">
+    <path fill="#e4cef5" opacity=".75" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+  <g fill="#c5a3e4">
+    <path opacity=".32" d="M268 49h3v3h-3zM475 410h3v3h-3zM217 451h2v2h-2z"/>
+    <path opacity=".18" d="M124 223h2v2h-2zM410 280h2v2h-2z"/>
+  </g>
+</svg>

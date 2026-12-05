@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <title>Mr.Dinh and the bots - Minecraft Pixel Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mc-container">
+    <!-- Top Header -->
+    <header class="mc-header mc-panel">
+      <div class="mc-brand">
+        <div class="mc-block-icon" title="Mr.Dinh and the bots Core">
+          <span class="mc-sprite mc-sprite-pickaxe">⛏️</span>
+        </div>
+        <div>
+          <h1 class="mc-title"><span class="text-gold">⚔️</span> Mr.Dinh and the bots <span class="text-gold">⚔️</span></h1>
+          <p class="mc-sub">Hệ Thống Treo Farm Tự Động • Tác Giả: <span class="text-gold author-signature">Lê Như Đỉnh</span> 👑</p>
+        </div>
+      </div>
+      <div class="mc-header-actions">
+        <button id="btn-start-all" class="mc-btn mc-btn-green" title="Bật kết nối cho tất cả tài khoản" disabled>
+          <span class="btn-icon">▶</span><span class="action-label">CHẠY TẤT CẢ</span>
+        </button>
+        <button id="btn-restart-all" class="mc-btn mc-btn-yellow" title="Khởi động lại toàn bộ bot" disabled>
+          <span class="btn-icon">↻</span><span class="action-label">KHỞI ĐỘNG LẠI</span>
+        </button>
+        <button id="btn-stop-all" class="mc-btn mc-btn-red" title="Dừng toàn bộ bot" disabled>
+          <span class="btn-icon">■</span><span class="action-label">DỪNG TẤT CẢ</span>
+        </button>
+        <button id="btn-open-add-bot" class="mc-btn mc-btn-diamond" title="Thêm bot và bắt đầu kết nối">
+          <span class="btn-icon">＋</span><span class="action-label">THÊM BOT</span>
+        </button>
+        <button id="btn-logout" class="mc-btn" title="Đăng xuất khỏi dashboard" hidden>ĐĂNG XUẤT</button>
+        <div class="mc-live-status" id="dashboard-connection" role="status" aria-live="polite"><span class="mc-live-dot"></span><span id="dashboard-connection-label">Đang kết nối</span></div>
+      </div>
+    </header>
+
+    <!-- Bot picker and explicit context for bot-scoped data/actions -->
+    <section class="mc-bot-picker mc-panel" aria-labelledby="bot-picker-title">
+      <div class="mc-bot-picker-heading">
+        <div>
+          <h2 id="bot-picker-title"><span aria-hidden="true">🧭</span> CHỌN BOT ĐỂ XEM CHI TIẾT</h2>
+          <p>Chọn một bot để xem riêng trạng thái, cấu hình và nhật ký của bot đó.</p>
+        </div>
+        <label class="mc-bot-count" for="bot-selector">ĐANG QUẢN LÝ <strong id="total-bots-count">0</strong> BOT</label>
+      </div>
+      <label class="mc-bot-select-label" for="bot-selector">Bot đang xem</label>
+      <select id="bot-selector" class="mc-bot-select" aria-describedby="bot-selection-scope">
+        <option value="all">🌐 Tất cả bot</option>
+      </select>
+      <div class="mc-bot-selection" role="status" aria-live="polite">
+        <span class="mc-bot-selection-icon" aria-hidden="true">🧑‍🌾</span>
+        <div class="mc-bot-selection-copy">
+          <strong id="selected-bot-name">Tất cả bot</strong>
+          <span id="selected-bot-status">Đang tải trạng thái…</span>
+        </div>
+        <span class="mc-bot-scope" id="bot-selection-scope">Tổng quan — lệnh áp dụng cho tất cả bot</span>
+      </div>
+    </section>
+
+    <!-- Minecraft Stats HUD (Hearts, Hunger, Coords, Hotbar) -->
+    <section class="mc-hud-grid">
+      <div class="mc-hud-card mc-panel">
+        <div class="mc-hud-header">
+          <span class="mc-hud-icon">🌍</span>
+          <span class="mc-hud-label">MÁY CHỦ</span>
+        </div>
+        <div class="mc-hud-value text-gold" id="stat-server">khyxlab.top</div>
+        <div class="mc-hud-sub" id="stat-version">🎮 Phiên bản: 1.21.8</div>
+      </div>
+
+      <div class="mc-hud-card mc-panel">
+        <div class="mc-hud-header">
+          <span class="mc-hud-icon">🛡️</span>
+          <span class="mc-hud-label">BOT ĐANG QUAN SÁT</span>
+        </div>
+        <div class="mc-hud-value text-emerald" id="stat-bot">Tất cả Bot</div>
+        <div class="mc-hud-sub" id="stat-status">⚡ Trạng thái: Đa tài khoản</div>
+      </div>
+
+      <div class="mc-hud-card mc-panel">
+        <div class="mc-hud-header">
+          <span class="mc-hud-icon">🍎</span>
+          <span class="mc-hud-label">MÁU & ĐÓI</span>
+        </div>
+        <div class="mc-hud-value text-red" id="stat-health">❤️ 20 / 20</div>
+        <div class="mc-hud-sub text-gold" id="stat-food">🍗 20 / 20</div>
+      </div>
+
+      <div class="mc-hud-card mc-panel">
+        <div class="mc-hud-header">
+          <span class="mc-hud-icon">🧭</span>
+          <span class="mc-hud-label">TỌA ĐỘ VỊ TRÍ (XYZ)</span>
+        </div>
+        <div class="mc-hud-value text-aqua" id="stat-coords">X: --, Y: --, Z: --</div>
+        <div class="mc-hud-sub text-purple" id="stat-ping">📡 Độ trễ: 0 ms</div>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="mc-workspace">
+      <!-- Left: Console Log Screen (Enchanted Book / Journal Style) -->
+      <section class="mc-panel mc-console-panel">
+        <div class="mc-panel-header">
+          <div class="mc-panel-title journal-title-wrap">
+            <span class="mc-enchanted-book" title="Sách Nhật Ký Phù Phép">📖</span>
+            <div>
+            <div class="mc-panel-main-title">NHẬT KÝ HOẠT ĐỘNG</div>
+              <div class="mc-panel-sub-title">Đang xem: <span id="log-target-label" class="text-gold">Tất cả Bot</span></div>
+            </div>
+          </div>
+          <div class="mc-console-tools">
+            <label class="mc-log-search" for="log-search">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" id="log-search" class="mc-input" placeholder="Tìm tên, cấp độ, vật phẩm…" aria-label="Tìm trong nhật ký">
+            </label>
+            <span class="mc-log-count" id="log-count" aria-live="polite">0 dòng</span>
+            <label class="mc-checkbox-label">
+              <input type="checkbox" id="chk-autoscroll" checked> 📜 Tự cuộn
+            </label>
+            <button id="btn-expand-logs" class="mc-btn mc-btn-sm mc-btn-item" type="button" aria-pressed="false" title="Phóng to nhật ký">
+              <span class="btn-icon">⛶</span><span id="expand-log-label">Phóng to</span>
+            </button>
+            <button id="btn-download-logs" class="mc-btn mc-btn-sm mc-btn-blue" onclick="downloadCurrentLogs()" title="Tải nhật ký đang xem về dạng tệp văn bản">
+              <span class="btn-icon">📥</span> Xuất File
+            </button>
+            <button id="btn-clear-logs" class="mc-btn mc-btn-sm" title="Dọn phần nhật ký đang hiển thị trên màn hình này">
+              <span class="btn-icon">⌫</span> Dọn màn hình
+            </button>
+          </div>
+        </div>
+
+        <!-- Terminal Window with Minecraft Chat Look -->
+        <div class="mc-console" id="console-output">
+          <!-- Logs appear here with full Minecraft color codes -->
+        </div>
+
+        <!-- Hotbar / Quick Action Toolbar with Item Icons -->
+        <div class="mc-toolbar" aria-label="Thao tác nhanh cho bot đang chọn">
+          <span class="mc-toolbar-title">THAO TÁC FARM</span>
+          <span class="mc-action-target" id="quick-action-target">Đối tượng: tất cả bot</span>
+          <div class="mc-hotbar-items" role="group" aria-label="Các thao tác farm và vật phẩm">
+            <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-emerald" onclick="sendSelectedBotCommand('farm')" title="Chạy chuỗi vào RPG, về điểm farm và ngồi treo">
+              <span class="item-icon">▧</span> Chạy chuỗi farm
+            </button>
+            <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-sword" onclick="sendSelectedBotCommand('rpg')" title="Mở la bàn và chọn Kiếm Netherite vào Cụm KHYXRPG (Ô 15)">
+              <span class="item-icon">⚔</span> Vào cụm RPG
+            </button>
+            <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-compass" id="btn-slot-selected" onclick="sendSelectedBotCommand('slot5')" title="Chọn ô vật phẩm đã cấu hình">
+              <span class="item-icon">⌖</span> Chọn ô treo
+            </button>
+            <button class="mc-btn mc-btn-sm mc-btn-item" onclick="sendSelectedBotCommand('home')" title="Gửi lệnh về khu vực cày cuốc /home">
+              <span class="item-icon">🏠</span> /home
+            </button>
+            <button class="mc-btn mc-btn-sm mc-btn-item" onclick="sendSelectedBotCommand('sit')" title="Gửi lệnh ngồi /sit và giữ ô 5">
+              <span class="item-icon">▤</span> Ngồi treo
+            </button>
+            <details class="mc-more-actions">
+              <summary>Thêm lệnh</summary>
+              <div class="mc-more-actions-list">
+                <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-skills" onclick="sendSelectedBotCommand('/skills')" title="Mở cây kỹ năng">Kỹ năng</button>
+                <button class="mc-btn mc-btn-sm mc-btn-item" onclick="sendSelectedBotCommand('/chest')" title="Mở hòm đồ">Mở rương</button>
+                <button class="mc-btn mc-btn-sm mc-btn-item mc-btn-gold-btn" onclick="sendSelectedBotCommand('/bal')" title="Kiểm tra số dư">Số dư</button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Chat Input Bar -->
+        <form id="chat-form" class="mc-chat-bar" onsubmit="handleSendChat(event)">
+          <div class="mc-chat-prefix" aria-hidden="true">💬 &gt;</div>
+          <input type="text" id="chat-input" class="mc-input" aria-label="Tin nhắn hoặc lệnh gửi vào game" placeholder="Nhập tin nhắn hoặc /lệnh. Chế độ Tất cả sẽ gửi tới mọi bot đang online." autocomplete="off">
+          <button type="submit" class="mc-btn mc-btn-green">
+            <span class="btn-icon">➤</span> GỬI LỆNH
+          </button>
+        </form>
+      </section>
+
+      <!-- Right: Settings Form in Minecraft GUI Frame -->
+      <section class="mc-panel mc-settings-panel">
+        <div class="mc-panel-header">
+          <div class="mc-panel-title">
+            <span class="mc-item-icon">🧰</span>
+              <span>CẤU HÌNH BOT</span>
+          </div>
+        </div>
+
+        <form id="settings-form" class="mc-form" onsubmit="handleSaveSettings(event)">
+          <div class="mc-section-header">
+            <span>🌐</span> MÁY CHỦ CHUNG
+          </div>
+          <div class="mc-form-row">
+            <div class="mc-form-group flex-2">
+              <label for="cfg-host">Địa chỉ IP:</label>
+              <input type="text" id="cfg-host" class="mc-input" required value="khyxlab.top">
+            </div>
+            <div class="mc-form-group flex-1">
+              <label for="cfg-port">Port:</label>
+              <input type="number" id="cfg-port" class="mc-input" required value="25565">
+            </div>
+          </div>
+
+          <div class="mc-section-header">
+            <span>👤</span> TÀI KHOẢN ĐANG CHỌN
+          </div>
+          <div class="mc-form-row">
+            <div class="mc-form-group flex-2">
+              <label for="cfg-username">Tên nhân vật (In-game):</label>
+              <input type="text" id="cfg-username" class="mc-input" required placeholder="Dinhln">
+            </div>
+            <div class="mc-form-group flex-1">
+              <label for="cfg-auth">Loại Auth:</label>
+              <select id="cfg-auth" class="mc-input">
+                <option value="offline">Offline / Crack</option>
+                <option value="microsoft">Microsoft</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mc-form-group">
+            <label for="cfg-login">🔑 Lệnh /login mật khẩu:</label>
+            <div class="mc-password-wrap">
+              <input type="password" id="cfg-login" class="mc-input mc-input-pw" placeholder="Nhập lệnh /login của bot" autocomplete="off">
+              <button type="button" class="mc-btn-pw-eye" onclick="togglePasswordVisibility('cfg-login', this)" title="Ẩn/Hiện mật khẩu">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+            <button type="button" id="btn-view-saved-login" class="mc-btn mc-btn-sm mc-btn-blue credential-view-btn">Xem mật khẩu đã lưu của bot này</button>
+            <small id="credential-hint" class="mc-panel-sub-title">Chọn một bot để xem thông tin đăng nhập riêng.</small>
+          </div>
+
+          <div class="mc-section-header">
+            <span>🌾</span> ĐIỂM FARM & VẬT PHẨM TREO
+          </div>
+          <div class="mc-form-row">
+            <div class="mc-form-group">
+              <label for="cfg-home">🏠 Lệnh về Farm:</label>
+              <input type="text" id="cfg-home" class="mc-input" value="/home">
+            </div>
+            <div class="mc-form-group">
+              <label for="cfg-sit">🪑 Lệnh ngồi:</label>
+              <input type="text" id="cfg-sit" class="mc-input" value="/sit">
+            </div>
+          </div>
+
+          <div class="mc-form-group">
+            <label for="cfg-slot">🎯 Ô Hotbar cầm trên tay khi ngồi (1 - 9):</label>
+            <input type="number" id="cfg-slot" class="mc-input" value="5" min="1" max="9">
+          </div>
+
+          <div class="mc-section-header"><span>🛟</span> TỰ PHỤC HỒI FARM & PHÁT HIỆN HUB</div>
+          <label class="mc-recovery-toggle" for="cfg-auto-farm-recovery">
+            <input type="checkbox" id="cfg-auto-farm-recovery" checked>
+            <span><strong>Tự vào lại RPG khi bot bị lệch hoặc rơi về Hub</strong><small>Bot kiểm tra vị trí, bảng điểm và tin nhắn máy chủ; phát hiện Hub sẽ chạy lại chuỗi RPG → /home → /sit.</small></span>
+          </label>
+          <div class="mc-form-row mc-recovery-options">
+            <div class="mc-form-group flex-1">
+              <label for="cfg-position-check-interval">⏱️ Chu kỳ kiểm tra (giây):</label>
+              <input type="number" id="cfg-position-check-interval" class="mc-input" min="5" max="300" step="1" value="10" required>
+            </div>
+            <div class="mc-form-group flex-1">
+              <label for="cfg-farm-drift-distance">📏 Lệch tối đa (block):</label>
+              <input type="number" id="cfg-farm-drift-distance" class="mc-input" min="2" max="64" step="0.5" value="6" required>
+            </div>
+          </div>
+          <div class="mc-form-group">
+            <label for="cfg-hub-keywords">🔎 Từ khóa nhận diện Hub/Lobby:</label>
+            <input type="text" id="cfg-hub-keywords" class="mc-input" placeholder="hub, lobby, sảnh" value="hub, lobby, sảnh">
+            <small class="mc-panel-sub-title">Phân cách bằng dấu phẩy. Dùng khi máy chủ có thông báo hoặc bảng điểm ghi tên Hub/Lobby.</small>
+          </div>
+
+          <div class="mc-section-header"><span>🛡️</span> BẢO VỆ BOT KHI BỊ TẤN CÔNG</div>
+          <div class="mc-form-group">
+            <label for="cfg-same-player-kill-limit">⚔️ Ngưỡng bị hạ gục bởi cùng một người chơi:</label>
+            <input type="number" id="cfg-same-player-kill-limit" class="mc-input" min="1" max="3" step="1" value="3" required>
+            <small class="mc-panel-sub-title">Bot sẽ tự dừng riêng ngay khi chạm ngưỡng này (mặc định: lần thứ 3).</small>
+          </div>
+
+          <div class="mc-form-buttons">
+            <button type="submit" class="mc-btn mc-btn-green flex-1">
+              <span class="btn-icon">💾</span> LƯU CẤU HÌNH BOT
+            </button>
+          </div>
+          <div class="mc-danger-zone">
+            <div><strong>Vùng nguy hiểm</strong><small>Xóa bot sẽ ngắt kết nối và xóa cấu hình bot này.</small></div>
+            <button type="button" class="mc-btn mc-btn-red" id="btn-delete-selected" onclick="handleDeleteSelectedBot()">XÓA BOT</button>
+          </div>
+          <div id="save-status" class="mc-save-status"></div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Footer with Author Signature -->
+    <footer class="mc-footer mc-panel">
+      <div class="mc-footer-left"><span class="text-gold">▦</span> Mineflayer • Bảng điều khiển treo bot</div>
+      <div class="mc-footer-right">Phiên bản giao diện 1.0</div>
+    </footer>
+  </div>
+
+  <!-- Modal Thêm Bot Mới (Minecraft GUI Window Style) -->
+  <div id="add-bot-modal" class="mc-modal-backdrop hidden">
+    <div class="mc-modal-box mc-panel" role="dialog" aria-modal="true" aria-labelledby="add-bot-title">
+      <div class="mc-modal-header">
+        <div>
+          <h3 class="mc-modal-title" id="add-bot-title">THÊM TÀI KHOẢN BOT</h3>
+          <p class="mc-modal-author">Mr.Dinh and the bots • Tác giả: <span class="text-gold">Lê Như Đỉnh</span></p>
+        </div>
+        <button class="mc-btn-close" type="button" aria-label="Đóng cửa sổ" onclick="closeAddBotModal()">×</button>
+      </div>
+      <form id="add-bot-form" class="mc-form" onsubmit="handleAddBot(event)">
+        <div class="mc-form-group">
+          <label>👤 Tên nhân vật (In-game Name):</label>
+          <input type="text" id="new-username" class="mc-input" required placeholder="Dinhln_Farm2">
+        </div>
+        <div class="mc-form-group">
+          <label>🔑 Lệnh /login mật khẩu:</label>
+          <div class="mc-password-wrap">
+            <input type="password" id="new-login" class="mc-input mc-input-pw" placeholder="Nhập lệnh /login của bot" autocomplete="off">
+            <button type="button" class="mc-btn-pw-eye" onclick="togglePasswordVisibility('new-login', this)" title="Ẩn/Hiện mật khẩu">
+              <span class="eye-icon">👁️</span>
+            </button>
+          </div>
+        </div>
+        <div class="mc-form-row">
+          <div class="mc-form-group flex-1">
+            <label>🏠 Lệnh về Farm:</label>
+            <input type="text" id="new-home" class="mc-input" value="/home">
+          </div>
+          <div class="mc-form-group flex-1">
+            <label>🪑 Lệnh ngồi:</label>
+            <input type="text" id="new-sit" class="mc-input" value="/sit">
+          </div>
+        </div>
+        <div id="add-bot-status" class="mc-save-status" role="status" aria-live="polite"></div>
+        <div class="mc-form-buttons" style="margin-top: 18px;">
+          <button type="submit" class="mc-btn mc-btn-green flex-1">
+            <span class="btn-icon">⚡</span> THÊM & CHẠY NGAY
+          </button>
+          <button type="button" class="mc-btn mc-btn-red" onclick="closeAddBotModal()">HỦY</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
